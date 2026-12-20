@@ -12,6 +12,7 @@
         .upload-card.active { border-color: #22c55e; background-color: #f0fdf4; ring: 2px solid #bbf7d0; }
         #signature-pad { touch-action: none; cursor: crosshair; }
         /* Esconde o botão padrão do Uploadcare para usarmos o nosso design de card */
+        /* Ocultar apenas o botão padrão, mas permitir que o widget abra */
         .uc-widget { display: none !important; }
     </style>
 </head>
@@ -46,47 +47,46 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Frente -->
                 <div class="relative">
-                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('frente')">
-                        <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="camera" class="w-6 h-6"></i></div>
-                        <span class="text-sm font-bold text-slate-900 text-center mb-1">Foto Frente do Documento</span>
-                        <span class="text-xs text-slate-500 text-center">RG ou CNH (Legível)</span>
-                        <span id="name-frente" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
-                        <!-- Input invisível que o Uploadcare preenche com o link -->
-                        <input type="hidden" name="link_frente" id="input-frente" class="uc-upload" data-pubkey="6c118e7a0323cb0e4226">
-                    </label>
+                     <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('frente')">
+                         <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="camera" class="w-6 h-6"></i></div>
+                         <span class="text-sm font-bold text-slate-900 text-center mb-1">Foto Frente do Documento</span>
+                         <span class="text-xs text-slate-500 text-center">RG ou CNH (Legível)</span>
+                         <span id="name-frente" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                         <input type="hidden" id="input-frente" name="frente" data-pubkey="pubkey_aqui" class="uc-upload">
+                     </label>
                 </div>
 
                 <!-- Verso -->
                 <div class="relative">
-                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('verso')">
-                        <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="camera" class="w-6 h-6"></i></div>
-                        <span class="text-sm font-bold text-slate-900 text-center mb-1">Foto Verso do Documento</span>
-                        <span class="text-xs text-slate-500 text-center">RG ou CNH (Legível)</span>
-                        <span id="name-verso" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
-                        <input type="hidden" name="link_verso" id="input-verso" class="uc-upload" data-pubkey="6c118e7a0323cb0e4226">
-                    </label>
+                     <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('verso')">
+                         <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="camera" class="w-6 h-6"></i></div>
+                         <span class="text-sm font-bold text-slate-900 text-center mb-1">Foto Verso do Documento</span>
+                         <span class="text-xs text-slate-500 text-center">RG ou CNH (Legível)</span>
+                         <span id="name-verso" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                         <input type="hidden" id="input-verso" name="verso" data-pubkey="pubkey_aqui" class="uc-upload">
+                     </label>
                 </div>
 
                 <!-- Selfie -->
                 <div class="relative">
-                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('selfie')">
-                        <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="camera" class="w-6 h-6"></i></div>
-                        <span class="text-sm font-bold text-slate-900 text-center mb-1">Selfie com Documento</span>
-                        <span class="text-xs text-slate-500 text-center">Segurando o doc ao lado do rosto</span>
-                        <span id="name-selfie" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
-                        <input type="hidden" name="link_selfie" id="input-selfie" class="uc-upload" data-pubkey="6c118e7a0323cb0e4226">
-                    </label>
+                     <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('selfie')">
+                         <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="camera" class="w-6 h-6"></i></div>
+                         <span class="text-sm font-bold text-slate-900 text-center mb-1">Selfie com Documento</span>
+                         <span class="text-xs text-slate-500 text-center">Segurando o doc ao lado do rosto</span>
+                         <span id="name-selfie" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                         <input type="hidden" id="input-selfie" name="selfie" data-pubkey="pubkey_aqui" class="uc-upload">
+                     </label>
                 </div>
 
                 <!-- Comprovante -->
                 <div class="relative">
-                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('comprovante')">
-                        <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="file-text" class="w-6 h-6"></i></div>
-                        <span class="text-sm font-bold text-slate-900 text-center mb-1">Comprovante de Residência</span>
-                        <span class="text-xs text-slate-500 text-center">No seu nome (atualizado)</span>
-                        <span id="name-comprovante" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
-                        <input type="hidden" name="link_comprovante" id="input-comprovante" class="uc-upload" data-pubkey="6c118e7a0323cb0e4226">
-                    </label>
+                     <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('comprovante')">
+                         <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="file-text" class="w-6 h-6"></i></div>
+                         <span class="text-sm font-bold text-slate-900 text-center mb-1">Comprovante de Residência</span>
+                         <span class="text-xs text-slate-500 text-center">No seu nome (atualizado)</span>
+                         <span id="name-comprovante" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                         <input type="hidden" id="input-comprovante" name="comprovante" data-pubkey="pubkey_aqui" class="uc-upload">
+                     </label>
                 </div>
             </div>
 
@@ -119,11 +119,16 @@
         lucide.createIcons();
 
         // Função para abrir o upload do Uploadcare manualmente ao clicar no card
+        // Função para abrir o upload do Uploadcare via API do Widget
         function openUpload(type) {
             const input = document.getElementById('input-' + type);
-            if (input) {
-                input.click();
-            }
+            if (!input) return;
+            
+            // Dispara o clique no input oculto para abrir o widget do Uploadcare
+            input.click();
+            
+            // O Uploadcare v3 gerencia o upload. Para capturar a conclusão e atualizar o card,
+            // usamos o evento global de sucesso ou monitoramos a mudança do valor.
         }
 
         // Monitora quando o Uploadcare termina de subir a foto para mudar a cor do card
