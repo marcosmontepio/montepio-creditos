@@ -150,82 +150,82 @@ const ContratacaoEmprestimo = () => {
                     <h2 className="text-2xl font-bold">Simulação do Crédito</h2>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-sm font-bold text-slate-600 ml-1">Nome Completo</label>
-                      <input 
-                        type="text" 
-                        className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
-                        placeholder="Ex: João Silva"
-                        value={formData.nome}
-                        onChange={(e) => setFormData({...formData, nome: e.target.value})}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-bold text-slate-600 ml-1">CPF</label>
-                      <input 
-                        type="text" 
-                        className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
-                        placeholder="000.000.000-00"
-                        value={formData.cpf}
-                        onChange={(e) => setFormData({...formData, cpf: e.target.value})}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-bold text-slate-600 ml-1">Valor do Empréstimo (R$)</label>
-                      <input 
-                        type="number" 
-                        className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
-                        placeholder="Ex: 5000"
-                        value={formData.valor}
-                        onChange={(e) => setFormData({...formData, valor: e.target.value})}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-bold text-slate-600 ml-1">Quantidade de Parcelas</label>
-                      <select 
-                        className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all bg-white"
-                        value={formData.parcelas}
-                        onChange={(e) => setFormData({...formData, parcelas: e.target.value})}
-                      >
-                        <option value="6">6 Parcelas</option>
-                        <option value="12">12 Parcelas</option>
-                        <option value="24">24 Parcelas</option>
-                        <option value="36">36 Parcelas</option>
-                        <option value="48">48 Parcelas</option>
-                      </select>
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-bold text-slate-600 ml-1">Banco</label>
-                      <input 
-                        type="text" 
-                        className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
-                        placeholder="Ex: Itaú, Bradesco, Nubank"
-                        value={formData.banco}
-                        onChange={(e) => setFormData({...formData, banco: e.target.value})}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-bold text-slate-600 ml-1">Agência</label>
-                      <input 
-                        type="text" 
-                        className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
-                        placeholder="Ex: 0001"
-                        value={formData.agencia}
-                        onChange={(e) => setFormData({...formData, agencia: e.target.value})}
-                      />
-                    </div>
-                    <div className="space-y-2 md:col-span-2">
-                      <label className="text-sm font-bold text-slate-600 ml-1">Conta (com dígito)</label>
-                      <input 
-                        type="text" 
-                        className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
-                        placeholder="Ex: 12345-6"
-                        value={formData.conta}
-                        onChange={(e) => setFormData({...formData, conta: e.target.value})}
-                      />
-                    </div>
-                  </div>
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                     <div className="space-y-2">
+                       <label className="text-sm font-bold text-slate-600 ml-1">Nome Completo</label>
+                       <input 
+                         type="text" 
+                         className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
+                         placeholder="Ex: João Silva"
+                         value={formData.nome}
+                         onChange={(e) => setFormData({...formData, nome: e.target.value})}
+                       />
+                     </div>
+                     <div className="space-y-2">
+                       <label className="text-sm font-bold text-slate-600 ml-1">CPF</label>
+                       <input 
+                         type="text" 
+                         className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
+                         placeholder="000.000.000-00"
+                         value={formData.cpf}
+                         onChange={(e) => setFormData({...formData, cpf: e.target.value})}
+                       />
+                     </div>
+                     <div className="space-y-2">
+                       <label className="text-sm font-bold text-slate-600 ml-1">Valor do Empréstimo (R$)</label>
+                       <input 
+                         type="number" 
+                         className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
+                         placeholder="Ex: 5000"
+                         value={formData.valor}
+                         onChange={(e) => setFormData({...formData, valor: e.target.value})}
+                       />
+                     </div>
+                     <div className="space-y-2">
+                       <label className="text-sm font-bold text-slate-600 ml-1">Quantidade de Parcelas</label>
+                       <select 
+                         className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all bg-white"
+                         value={formData.parcelas}
+                         onChange={(e) => setFormData({...formData, parcelas: e.target.value})}
+                       >
+                         <option value="6">6 Parcelas</option>
+                         <option value="12">12 Parcelas</option>
+                         <option value="24">24 Parcelas</option>
+                         <option value="36">36 Parcelas</option>
+                         <option value="48">48 Parcelas</option>
+                       </select>
+                     </div>
+                     <div className="space-y-2">
+                       <label className="text-sm font-bold text-slate-600 ml-1">Banco</label>
+                       <input 
+                         type="text" 
+                         className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
+                         placeholder="Ex: Itaú, Bradesco, Nubank"
+                         value={formData.banco}
+                         onChange={(e) => setFormData({...formData, banco: e.target.value})}
+                       />
+                     </div>
+                     <div className="space-y-2">
+                       <label className="text-sm font-bold text-slate-600 ml-1">Agência</label>
+                       <input 
+                         type="text" 
+                         className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
+                         placeholder="Ex: 0001"
+                         value={formData.agencia}
+                         onChange={(e) => setFormData({...formData, agencia: e.target.value})}
+                       />
+                     </div>
+                     <div className="space-y-2 sm:col-span-2">
+                       <label className="text-sm font-bold text-slate-600 ml-1">Conta (com dígito)</label>
+                       <input 
+                         type="text" 
+                         className="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none transition-all"
+                         placeholder="Ex: 12345-6"
+                         value={formData.conta}
+                         onChange={(e) => setFormData({...formData, conta: e.target.value})}
+                       />
+                     </div>
+                   </div>
 
                   <div className="mt-8 p-6 bg-slate-900 rounded-3xl text-white flex flex-col md:flex-row justify-between items-center gap-4">
                     <div>
@@ -254,45 +254,47 @@ const ContratacaoEmprestimo = () => {
                     <h2 className="text-2xl font-bold">Instrumento Particular de Empréstimo</h2>
                   </div>
 
-                  <div className="text-slate-700 space-y-4 text-sm leading-relaxed font-serif">
-                    <p className="font-bold text-center uppercase mb-6">Contrato de Financiamento de Crédito Pessoal</p>
-                    
-                    <p>
-                      Pelo presente instrumento, de um lado a <strong>Montepio Créditos</strong>, doravante denominada CREDORA, 
-                      e de outro lado o(a) Sr(a). <strong>{formData.nome}</strong>, inscrito(a) no CPF sob o nº <strong>{formData.cpf}</strong>, 
-                      doravante denominado(a) TOMADOR(A).
-                    </p>
-
-                    <p>
-                      <strong>CLÁUSULA PRIMEIRA:</strong> O objeto deste contrato é a concessão de um empréstimo no valor total de 
-                      <strong> R$ {parseFloat(formData.valor).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</strong>.
-                    </p>
-
-                    <p>
-                      <strong>CLÁUSULA SEGUNDA:</strong> O TOMADOR(A) compromete-se a restituir o valor emprestado em 
-                      <strong> {formData.parcelas} parcelas mensais e sucessivas</strong>, no valor de 
-                      <strong> R$ {formData.valorParcela}</strong> cada.
-                    </p>
-
-                    <p>
-                      <strong>CLÁUSULA TERCEIRA:</strong> A taxa de juros aplicada é de 4,85% ao mês, calculada sob a Tabela Price. 
-                      O atraso no pagamento de qualquer parcela implicará em multa de 2% e juros de mora.
-                    </p>
-
-                    <p>
-                      <strong>CLÁUSULA QUARTA:</strong> A liberação do crédito está condicionada à validação final dos documentos 
-                      de identificação e comprovante de residência, a serem enviados via canal oficial de comunicação (WhatsApp).
-                    </p>
-
-                    <p>
-                      <strong>CLÁUSULA QUINTA:</strong> O presente contrato inclui Seguro Prestamista para garantia da operação. 
-                      O crédito será depositado exclusivamente na conta bancária de titularidade do solicitante (<strong className="text-slate-900">{formData.banco}, Ag: {formData.agencia}, Cc: {formData.conta}</strong>), sendo expressamente vedado o depósito em contas de terceiros.
-                    </p>
-
-                    <p className="text-center pt-6 italic">
-                      Data de emissão: {new Date().toLocaleDateString('pt-BR')}
-                    </p>
-                  </div>
+<div className="text-slate-700 space-y-6 text-sm leading-relaxed font-serif bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                     <p className="font-bold text-center uppercase mb-8 text-lg border-b pb-4">Contrato de Financiamento de Crédito Pessoal</p>
+                     
+                     <p className="text-justify">
+                       Pelo presente instrumento, de um lado a <strong className="text-slate-900">Montepio Créditos</strong>, doravante denominada CREDORA, 
+                       e de outro lado o(a) Sr(a). <strong className="text-slate-900">{formData.nome}</strong>, inscrito(a) no CPF sob o nº <strong className="text-slate-900">{formData.cpf}</strong>, 
+                       doravante denominado(a) TOMADOR(A).
+                     </p>
+ 
+                     <div className="space-y-4">
+                       <p className="text-justify">
+                         <strong className="text-slate-900">CLÁUSULA PRIMEIRA:</strong> O objeto deste contrato é a concessão de um empréstimo no valor total de 
+                         <strong className="text-slate-900"> R$ {parseFloat(formData.valor || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</strong>.
+                       </p>
+ 
+                       <p className="text-justify">
+                         <strong className="text-slate-900">CLÁUSULA SEGUNDA:</strong> O TOMADOR(A) compromete-se a restituir o valor emprestado em 
+                         <strong className="text-slate-900"> {formData.parcelas} parcelas mensais e sucessivas</strong>, no valor de 
+                         <strong className="text-slate-900"> R$ {formData.valorParcela}</strong> cada.
+                       </p>
+ 
+                       <p className="text-justify">
+                         <strong className="text-slate-900">CLÁUSULA TERCEIRA:</strong> A taxa de juros aplicada é de 4,85% ao mês, calculada sob a Tabela Price. 
+                         O atraso no pagamento de qualquer parcela implicará em multa de 2% e juros de mora.
+                       </p>
+ 
+                       <p className="text-justify">
+                         <strong className="text-slate-900">CLÁUSULA QUARTA:</strong> A liberação do crédito está condicionada à validação final dos documentos 
+                         de identificação e comprovante de residência, a serem enviados via canal oficial de comunicação (WhatsApp).
+                       </p>
+ 
+                       <p className="text-justify">
+                         <strong className="text-slate-900">CLÁUSULA QUINTA:</strong> O presente contrato inclui Seguro Prestamista para garantia da operação. 
+                         O crédito será depositado exclusivamente na conta bancária de titularidade do solicitante (<strong className="text-slate-900">{formData.banco}, Ag: {formData.agencia}, Cc: {formData.conta}</strong>), sendo expressamente vedado o depósito em contas de terceiros.
+                       </p>
+                     </div>
+ 
+                     <p className="text-center pt-8 italic text-slate-500">
+                       Data de emissão: {new Date().toLocaleDateString('pt-BR')} 
+                     </p>
+                   </div>
 
                   <div className="mt-8 space-y-4">
                     <label className="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all">
@@ -335,19 +337,19 @@ const ContratacaoEmprestimo = () => {
                   </p>
                 </div>
 
-                <div className="relative border-2 border-slate-200 rounded-2xl bg-slate-50 overflow-hidden mb-4">
-                  <canvas 
-                    ref={canvasRef}
-                    onMouseDown={startDrawing}
-                    onMouseMove={draw}
-                    onMouseUp={stopDrawing}
-                    onMouseOut={stopDrawing}
-                    onTouchStart={startDrawing}
-                    onTouchMove={draw}
-                    onTouchEnd={stopDrawing}
-                    className="w-full h-64 touch-none"
-                  />
-                </div>
+<div className="relative border-2 border-slate-200 rounded-2xl bg-slate-50 overflow-hidden mb-4 shadow-inner">
+                   <canvas 
+                     ref={canvasRef}
+                     onMouseDown={startDrawing}
+                     onMouseMove={draw}
+                     onMouseUp={stopDrawing}
+                     onMouseOut={stopDrawing}
+                     onTouchStart={startDrawing}
+                     onTouchMove={draw}
+                     onTouchEnd={stopDrawing}
+                     className="w-full h-64 touch-none cursor-crosshair"
+                   />
+                 </div>
 
                 <div className="flex gap-3">
                   <button 
