@@ -281,7 +281,7 @@ const LoanLandingPage = () => {
       <section id="simulador" className="py-24 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="bg-slate-900 rounded-[3rem] shadow-2xl overflow-hidden border border-slate-800 grid lg:grid-cols-2">
-            <div className="p-8 lg:p-16 bg-slate-950 text-white">
+             <div className="p-6 lg:p-16 bg-slate-950 text-white">
               <h2 className="text-3xl font-bold mb-8">Simule seu crédito</h2>
               <div className="space-y-10">
                 <div className="space-y-4">
@@ -291,20 +291,20 @@ const LoanLandingPage = () => {
                         <span className="font-bold text-2xl text-yellow-400">R$ {loanAmount.toLocaleString('pt-BR')}</span>
                       </div>
                     </div>
-                     <div className="flex flex-wrap gap-4 items-center">
-                       <input 
-                         type="range" min="1000" max="50000" step="500" 
-                         value={loanAmount} 
-                         onChange={(e) => setLoanAmount(parseInt(e.target.value, 10))}
-                         className="flex-1 min-w-[150px] h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
-                       />
-                       <input 
-                         type="number" 
-                         value={loanAmount}
-                         onChange={(e) => setLoanAmount(parseInt(e.target.value, 10) || 0)}
-                         className="w-full sm:w-24 bg-slate-800 text-white border border-slate-700 rounded-lg px-2 py-1 text-right font-bold text-yellow-400 outline-none focus:ring-1 focus:ring-yellow-500"
-                       />
-                     </div>
+                      <div className="flex flex-col sm:flex-row gap-4 items-center">
+                        <input 
+                          type="range" min="1000" max="50000" step="500" 
+                          value={loanAmount} 
+                          onChange={(e) => setLoanAmount(parseInt(e.target.value, 10))}
+                          className="w-full sm:flex-1 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
+                        />
+                        <input 
+                          type="number" 
+                          value={loanAmount}
+                          onChange={(e) => setLoanAmount(parseInt(e.target.value, 10) || 0)}
+                          className="w-full sm:w-32 bg-slate-800 text-white border border-slate-700 rounded-lg px-3 py-2 text-center font-bold text-yellow-400 outline-none focus:ring-1 focus:ring-yellow-500"
+                        />
+                      </div>
                 </div>
                 <div className="space-y-4">
                   <div className="flex justify-between mb-2">
@@ -828,7 +828,7 @@ const LoanLandingPage = () => {
       <section id="simulador" className="py-24 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="bg-slate-900 rounded-[3rem] shadow-2xl overflow-hidden border border-slate-800 grid lg:grid-cols-2">
-            <div className="p-8 lg:p-16 bg-slate-950 text-white">
+             <div className="p-6 lg:p-16 bg-slate-950 text-white">
               <h2 className="text-3xl font-bold mb-8">Simule seu crédito</h2>
               <div className="space-y-10">
                 <div className="space-y-4">
@@ -838,20 +838,20 @@ const LoanLandingPage = () => {
                         <span className="font-bold text-2xl text-yellow-400">R$ {loanAmount.toLocaleString('pt-BR')}</span>
                       </div>
                     </div>
-                     <div className="flex flex-wrap gap-4 items-center">
-                       <input 
-                         type="range" min="1000" max="50000" step="500" 
-                         value={loanAmount} 
-                         onChange={(e) => setLoanAmount(parseInt(e.target.value, 10))}
-                         className="flex-1 min-w-[150px] h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
-                       />
-                       <input 
-                         type="number" 
-                         value={loanAmount}
-                         onChange={(e) => setLoanAmount(parseInt(e.target.value, 10) || 0)}
-                         className="w-full sm:w-24 bg-slate-800 text-white border border-slate-700 rounded-lg px-2 py-1 text-right font-bold text-yellow-400 outline-none focus:ring-1 focus:ring-yellow-500"
-                       />
-                     </div>
+                      <div className="flex flex-col sm:flex-row gap-4 items-center">
+                        <input 
+                          type="range" min="1000" max="50000" step="500" 
+                          value={loanAmount} 
+                          onChange={(e) => setLoanAmount(parseInt(e.target.value, 10))}
+                          className="w-full sm:flex-1 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
+                        />
+                        <input 
+                          type="number" 
+                          value={loanAmount}
+                          onChange={(e) => setLoanAmount(parseInt(e.target.value, 10) || 0)}
+                          className="w-full sm:w-32 bg-slate-800 text-white border border-slate-700 rounded-lg px-3 py-2 text-center font-bold text-yellow-400 outline-none focus:ring-1 focus:ring-yellow-500"
+                        />
+                      </div>
                 </div>
                 <div className="space-y-4">
                   <div className="flex justify-between mb-2">
