@@ -6,9 +6,13 @@
     <title>Envio de Documentos - Montepio Créditos</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Widget do Uploadcare para processar os arquivos -->
+    <script src="https://cdn.uploadcare.com/api/widget/3.x/"></script>
     <style>
         .upload-card.active { border-color: #22c55e; background-color: #f0fdf4; ring: 2px solid #bbf7d0; }
         #signature-pad { touch-action: none; cursor: crosshair; }
+        /* Esconde o botão padrão do Uploadcare para usarmos o nosso design de card */
+        .uc-widget { display: none !important; }
     </style>
 </head>
 <body class="bg-slate-50 py-12 px-4 font-sans">
@@ -23,8 +27,8 @@
             <p class="text-slate-600">Para prosseguirmos com sua solicitação, precisamos da validação dos seus documentos.</p>
         </div>
 
-        <!-- Formulário -->
-            <form action="https://uploadcare.com/api/v2.1/" method="POST" enctype="multipart/form-data" id="uploadForm" class="space-y-6">
+        <!-- Formulário: O envio FINAL vai para o Formspree -->
+        <form action="https://formspree.io/f/xppryabj" method="POST" id="uploadForm" class="space-y-6">
             
             <!-- Identificação -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
@@ -38,45 +42,50 @@
                 </div>
             </div>
 
-            <!-- Documentos -->
+            <!-- Documentos: Visual de Cards, mas funcionamento Uploadcare -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Frente -->
                 <div class="relative">
-                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full">
-                        <input type="file" name="frente_documento" accept="image/*" capture="environment" class="hidden" required onchange="markActive(this)">
+                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('frente')">
                         <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="camera" class="w-6 h-6"></i></div>
                         <span class="text-sm font-bold text-slate-900 text-center mb-1">Foto Frente do Documento</span>
                         <span class="text-xs text-slate-500 text-center">RG ou CNH (Legível)</span>
-                        <span class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                        <span id="name-frente" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                        <!-- Input invisível que o Uploadcare preenche com o link -->
+                        <input type="hidden" name="link_frente" id="input-frente" class="uc-upload" data-pubkey="6c118e7a0323cb0e4226">
                     </label>
                 </div>
 
+                <!-- Verso -->
                 <div class="relative">
-                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full">
-                        <input type="file" name="verso_documento" accept="image/*" capture="environment" class="hidden" required onchange="markActive(this)">
+                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('verso')">
                         <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="camera" class="w-6 h-6"></i></div>
                         <span class="text-sm font-bold text-slate-900 text-center mb-1">Foto Verso do Documento</span>
                         <span class="text-xs text-slate-500 text-center">RG ou CNH (Legível)</span>
-                        <span class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                        <span id="name-verso" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                        <input type="hidden" name="link_verso" id="input-verso" class="uc-upload" data-pubkey="6c118e7a0323cb0e4226">
                     </label>
                 </div>
 
+                <!-- Selfie -->
                 <div class="relative">
-                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full">
-                        <input type="file" name="selfie_documento" accept="image/*" capture="user" class="hidden" required onchange="markActive(this)">
+                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('selfie')">
                         <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="camera" class="w-6 h-6"></i></div>
                         <span class="text-sm font-bold text-slate-900 text-center mb-1">Selfie com Documento</span>
                         <span class="text-xs text-slate-500 text-center">Segurando o doc ao lado do rosto</span>
-                        <span class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                        <span id="name-selfie" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                        <input type="hidden" name="link_selfie" id="input-selfie" class="uc-upload" data-pubkey="6c118e7a0323cb0e4226">
                     </label>
                 </div>
 
+                <!-- Comprovante -->
                 <div class="relative">
-                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full">
-                        <input type="file" name="comprovante_residencia" accept="image/*,application/pdf" class="hidden" required onchange="markActive(this)">
+                    <label class="upload-card flex flex-col items-center justify-center p-6 rounded-3xl border-2 border-dashed border-slate-300 bg-white hover:border-slate-400 transition-all cursor-pointer h-full" onclick="openUpload('comprovante')">
                         <div class="p-3 rounded-full mb-3 bg-slate-100 text-slate-500"><i data-lucide="file-text" class="w-6 h-6"></i></div>
                         <span class="text-sm font-bold text-slate-900 text-center mb-1">Comprovante de Residência</span>
                         <span class="text-xs text-slate-500 text-center">No seu nome (atualizado)</span>
-                        <span class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                        <span id="name-comprovante" class="file-name mt-3 text-xs font-medium text-green-700 hidden truncate max-w-full px-2"></span>
+                        <input type="hidden" name="link_comprovante" id="input-comprovante" class="uc-upload" data-pubkey="6c118e7a0323cb0e4226">
                     </label>
                 </div>
             </div>
@@ -93,7 +102,6 @@
                     <canvas id="signature-pad" width="500" height="200" class="w-full h-[200px]"></canvas>
                 </div>
                 <p class="text-[10px] text-slate-400 text-center italic">Assine acima utilizando o dedo ou mouse</p>
-                <!-- Campo oculto que enviará a imagem da assinatura para o e-mail -->
                 <input type="hidden" name="assinatura_digital" id="signature-data">
             </div>
 
@@ -110,26 +118,40 @@
     <script>
         lucide.createIcons();
 
-        function markActive(input) {
-            const label = input.parentElement;
-            const fileNameSpan = label.querySelector('.file-name');
-            label.classList.add('active');
-            fileNameSpan.innerText = input.files[0].name;
-            fileNameSpan.classList.remove('hidden');
+        // Função para abrir o upload do Uploadcare manualmente ao clicar no card
+        function openUpload(type) {
+            const input = document.getElementById('input-' + type);
+            const widget = uploadcare.Widget(input);
+            widget.open();
         }
+
+        // Monitora quando o Uploadcare termina de subir a foto para mudar a cor do card
+        window.addEventListener('uploadcare-upload-success', (e) => {
+            const fileId = e.detail.fileId;
+            // Procura qual input recebeu esse arquivo
+            const inputs = document.querySelectorAll('.uc-upload');
+            inputs.forEach(input => {
+                if(input.value.includes(fileId)) {
+                    const card = input.parentElement;
+                    card.classList.add('active');
+                    const nameSpan = card.querySelector('.file-name');
+                    nameSpan.innerText = "Arquivo enviado com sucesso!";
+                    nameSpan.classList.remove('hidden');
+                }
+            });
+        });
 
         // Lógica da Assinatura
         const canvas = document.getElementById('signature-pad');
         const ctx = canvas.getContext('2d');
         let drawing = false;
 
-        // Ajusta a resolução do canvas para não ficar serrilhado
         function resizeCanvas() {
             const ratio = Math.max(window.devicePixelRatio || 1, 1);
             canvas.width = canvas.offsetWidth * ratio;
             canvas.height = canvas.offsetHeight * ratio;
             ctx.scale(ratio, ratio);
-            ctx.strokeStyle = "#0f172a"; // Slate-900
+            ctx.strokeStyle = "#0f172a"; 
             ctx.lineWidth = 3;
             ctx.lineCap = "round";
         }
@@ -149,11 +171,9 @@
 
         function draw(e) {
             if (!drawing) return;
-            
             const rect = canvas.getBoundingClientRect();
             const x = (e.clientX || e.touches[0].clientX) - rect.left;
             const y = (e.clientY || e.touches[0].clientY) - rect.top;
-
             ctx.lineTo(x, y);
             ctx.stroke();
             ctx.beginPath();
@@ -163,7 +183,6 @@
         canvas.addEventListener('mousedown', startDrawing);
         canvas.addEventListener('mousemove', draw);
         window.addEventListener('mouseup', stopDrawing);
-
         canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrawing(e.touches[0]); });
         canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e.touches[0]); });
         canvas.addEventListener('touchend', stopDrawing);
@@ -172,15 +191,12 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
 
-        // Envio do Formulário
         const form = document.getElementById('uploadForm');
         const btn = document.getElementById('btnSubmit');
 
         form.onsubmit = function() {
-            // Converte a assinatura em texto (base64) para enviar por e-mail
             const signatureData = canvas.toDataURL('image/png');
             document.getElementById('signature-data').value = signatureData;
-
             btn.innerHTML = 'Enviando... aguarde';
             btn.classList.add('opacity-70', 'cursor-not-allowed');
             btn.disabled = true;
