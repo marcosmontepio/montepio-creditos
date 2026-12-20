@@ -121,8 +121,9 @@
         // Função para abrir o upload do Uploadcare manualmente ao clicar no card
         function openUpload(type) {
             const input = document.getElementById('input-' + type);
-            const widget = uploadcare.Widget(input);
-            widget.open();
+            if (input) {
+                input.click();
+            }
         }
 
         // Monitora quando o Uploadcare termina de subir a foto para mudar a cor do card
