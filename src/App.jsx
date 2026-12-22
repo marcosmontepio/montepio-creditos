@@ -18,7 +18,10 @@ import {
   Info,
   FileText,
   ShieldAlert,
-  HelpCircle
+  HelpCircle,
+  Instagram,
+  Facebook,
+  Linkedin
 } from 'lucide-react';
 
 const LoanLandingPage = () => {
@@ -106,7 +109,7 @@ const LoanLandingPage = () => {
           <ul className="list-disc pl-5 space-y-2">
             <li><strong>Criptografia:</strong> Todos os dados são transmitidos via SSL/TLS.</li>
             <li><strong>Finalidade:</strong> Seus dados são usados exclusivamente para a simulação e aprovação do crédito solicitado.</li>
-            <li><strong>LGPD:</strong> Estamos em total conformidade com a Lei Geral de Proteção de Dados.</li>
+            <li><strong>LGPD:</strong> Estamos em total conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</li>
           </ul>
         </div>
       )
@@ -121,7 +124,7 @@ const LoanLandingPage = () => {
           <ul className="list-disc pl-5 space-y-2">
             <li><strong>Simulação:</strong> Os valores são estimativas e não constituem oferta final.</li>
             <li><strong>Análise:</strong> A aprovação está sujeita à análise de risco e comprovação de renda.</li>
-            <li><strong>Veracidade:</strong> O usuário deve fornecer informações verdadeiras.</li>
+            <li><strong>Veracidade:</strong> O usuário deve fornecer informações verdadeiras sob pena de recusa imediata.</li>
           </ul>
         </div>
       )
@@ -191,6 +194,7 @@ const LoanLandingPage = () => {
                 Montepio <span className="text-yellow-600">Créditos</span>
               </span>
             </div>
+
             <div className="hidden md:flex items-center gap-8">
               <a href="#como-funciona" className="text-sm font-medium text-slate-600 hover:text-yellow-600 transition-colors">Como Funciona</a>
               <a href="#vantagens" className="text-sm font-medium text-slate-600 hover:text-yellow-600 transition-colors">Vantagens</a>
@@ -198,6 +202,7 @@ const LoanLandingPage = () => {
                 Simular Agora
               </a>
             </div>
+
             <div className="md:hidden">
               <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 text-slate-600">
                 {isMenuOpen ? <X /> : <Menu />}
@@ -205,6 +210,7 @@ const LoanLandingPage = () => {
             </div>
           </div>
         </div>
+
         {isMenuOpen && (
           <div className="md:hidden bg-white border-b border-slate-200 absolute w-full animate-in slide-in-from-top duration-300">
             <div className="px-4 py-6 space-y-4">
@@ -476,7 +482,7 @@ const LoanLandingPage = () => {
                   <p className="text-slate-600 max-w-xs">
                     Sua solicitação entrou em nossa fila de análise. 
                     <br /><br />
-                    <strong className="text-slate-900">Um de nossos consultores entrará em contato com você em até 48 horas via WhatsApp.</strong>
+                    <strong className="text-slate-900">Um de nossos consultores entrará em contato com você em até com você em até 48 horas via WhatsApp.</strong>
                   </p>
                   <button 
                     onClick={() => {setIsSubmitted(false); setFormStep(1);}} 
@@ -564,9 +570,15 @@ const LoanLandingPage = () => {
                 <a href="https://wa.me/5561347573740" className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors border border-slate-800">
                   <MessageCircle size={20} className="text-yellow-500" />
                 </a>
-                <div className="p-3 bg-slate-900 rounded-xl border border-slate-800">
-                  <ShieldCheck size={20} className="text-slate-400" />
-                </div>
+                <a href="#" className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors border border-slate-800">
+                  <Instagram size={20} className="text-slate-400" />
+                </a>
+                <a href="#" className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors border border-slate-800">
+                  <Facebook size={20} className="text-slate-400" />
+                </a>
+                <a href="#" className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors border border-slate-800">
+                  <Linkedin size={20} className="text-slate-400" />
+                </a>
               </div>
             </div>
             <div className="space-y-6">
@@ -579,7 +591,7 @@ const LoanLandingPage = () => {
               </div>
             </div>
             <div className="space-y-6">
-              <h4 className="text-lg font-bold">Contato</h4>
+              <h4 className="text-lg font-bold">Contato e Identificação</h4>
               <div className="flex flex-col gap-3 text-slate-400">
                 <p className="flex items-center gap-2">
                   <Smartphone size={16} /> (61) 34757-3740
@@ -587,10 +599,12 @@ const LoanLandingPage = () => {
                 <p className="flex items-center gap-2">
                   <MessageCircle size={16} /> contato@montepiocreditos.com.br
                 </p>
-                <p className="text-xs opacity-50 leading-relaxed">
-                  Caixa Económica Montepio Geral <br />
-                  NIF 500 792 615
-                </p>
+                <div className="text-xs opacity-60 leading-relaxed pt-2 border-t border-slate-800">
+                  <p className="font-bold text-slate-300 mb-1">Caixa Económica Montepio Geral</p>
+                  <p>NIF: 500 792 615</p>
+                  <p>Sede: Av. Principal, Centro Financeiro</p>
+                  <p>Lisboa, Portugal / Brasília, DF</p>
+                </div>
               </div>
             </div>
           </div>
