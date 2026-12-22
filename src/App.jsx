@@ -30,8 +30,17 @@ const LoanLandingPage = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [activePage, setActivePage] = useState(null);
 
+  // Estados para capturar os dados do formulário
+  const [formData, setFormData] = useState({
+    objetivo: 'Quitar Dívidas',
+    renda: '',
+    nome: '',
+    cpf: '',
+    email: '',
+    telefone: ''
+  });
+
   useEffect(() => {
-    // Taxa de 4,85% ao mês convertida para decimal
     const monthlyRate = 0.0485; 
     const payment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, installments)) / 
                    (Math.pow(1 + monthlyRate, installments) - 1);
@@ -42,12 +51,40 @@ const LoanLandingPage = () => {
     }));
   }, [loanAmount, installments]);
 
+  const handleInputChange = (field, value) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
   const nextStep = () => setFormStep(prev => prev + 1);
   const prevStep = () => setFormStep(prev => prev - 1);
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitted(true);
+    
+    // Montando o corpo da mensagem para o Formspree
+    const data = {
+      ...formData,
+      valor_simulado: `R$ ${loanAmount}`,
+      prazo_simulado: `${installments}x`,
+      parcela_estimada: monthlyPayment,
+      mensagem: `Solicitação de crédito via site. Valor: ${loanAmount}, Prazo: ${installments}x`
+    };
+
+    try {
+      const response = await fetch("https://formspree.io/f/xppryabj", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (response.ok) {
+        setIsSubmitted(true);
+      } else {
+        alert("Ocorreu um erro ao enviar. Por favor, tente novamente.");
+      }
+    } catch (error) {
+      alert("Erro de conexão. Verifique sua internet.");
+    }
   };
 
   const pagesContent = {
@@ -336,7 +373,11 @@ const LoanLandingPage = () => {
                     <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
                       <div className="space-y-2">
                         <label className="text-sm font-semibold text-slate-700">Qual o objetivo do crédito?</label>
-                        <select className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all">
+                        <select 
+                          value={formData.objetivo}
+                          onChange={(e) => handleInputChange('objetivo', e.target.value)}
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all"
+                        >
                           <option>Quitar Dívidas</option>
                           <option>Investir no Negócio</option>
                           <option>Reforma da Casa</option>
@@ -345,7 +386,14 @@ const LoanLandingPage = () => {
                       </div>
                       <div className="space-y-2">
                         <label className="text-sm font-semibold text-slate-700">Renda Mensal Aproximada</label>
-                        <input required type="text" placeholder="R$ 0.000,00" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all" />
+                        <input 
+                          required 
+                          type="text" 
+                          placeholder="R$ 0.000,00" 
+                          value={formData.renda}
+                          onChange={(e) => handleInputChange('renda', e.target.value)}
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all" 
+                        />
                       </div>
                       <button type="button" onClick={nextStep} className="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold text-lg hover:bg-slate-800 transition-all flex items-center justify-center gap-2">
                         Próximo Passo <ChevronRight size={20} />
@@ -357,16 +405,37 @@ const LoanLandingPage = () => {
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <label className="text-sm font-semibold text-slate-700">Nome Completo</label>
-                          <input required type="text" placeholder="Ex: João Silva" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all" />
+                          <input 
+                            required 
+                            type="text" 
+                            placeholder="Ex: João Silva" 
+                            value={formData.nome}
+                            onChange={(e) => handleInputChange('nome', e.target.value)}
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all" 
+                          />
                         </div>
                         <div className="space-y-2">
                           <label className="text-sm font-semibold text-slate-700">CPF</label>
-                          <input required type="text" placeholder="000.000.000-00" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all" />
+                          <input 
+                            required 
+                            type="text" 
+                            placeholder="000.000.000-00" 
+                            value={formData.cpf}
+                            onChange={(e) => handleInputChange('cpf', e.target.value)}
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all" 
+                          />
                         </div>
                       </div>
                       <div className="space-y-2">
                         <label className="text-sm font-semibold text-slate-700">E-mail</label>
-                        <input required type="email" placeholder="seu@email.com" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all" />
+                        <input 
+                          required 
+                          type="email" 
+                          placeholder="seu@email.com" 
+                          value={formData.email}
+                          onChange={(e) => handleInputChange('email', e.target.value)}
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all" 
+                        />
                       </div>
                       <div className="flex gap-4">
                         <button type="button" onClick={prevStep} className="flex-1 bg-slate-100 text-slate-600 py-4 rounded-2xl font-bold hover:bg-slate-200 transition-all">Voltar</button>
@@ -380,7 +449,14 @@ const LoanLandingPage = () => {
                     <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
                       <div className="space-y-2">
                         <label className="text-sm font-semibold text-slate-700">Telefone/WhatsApp</label>
-                        <input required type="tel" placeholder="(00) 00000-0000" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all" />
+                        <input 
+                          required 
+                          type="tel" 
+                          placeholder="(00) 00000-0000" 
+                          value={formData.telefone}
+                          onChange={(e) => handleInputChange('telefone', e.target.value)}
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-yellow-500 outline-none transition-all" 
+                        />
                       </div>
                       <div className="flex items-start gap-3 py-4">
                         <input type="checkbox" required className="mt-1 w-4 h-4 accent-yellow-500" />
@@ -512,7 +588,7 @@ const LoanLandingPage = () => {
               <h4 className="text-lg font-bold">Contato</h4>
               <div className="flex flex-col gap-3 text-slate-400">
                 <p className="flex items-center gap-2">
-                  <Smartphone size={16} /> (61) 94757-3740
+                  <Smartphone size={16} /> (61) 34757-3740
                 </p>
                 <p className="flex items-center gap-2">
                   <MessageCircle size={16} /> contato@montepiocreditos.com.br
