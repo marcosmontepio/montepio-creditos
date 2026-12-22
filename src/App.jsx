@@ -1,27 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Calculator, 
-  ShieldCheck, 
-  Zap, 
-  Clock, 
-  CheckCircle2, 
-  ArrowRight, 
-  Menu, 
-  X, 
-  ChevronRight, 
-  Lock, 
-  Smartphone,
-  MessageCircle,
-  Star,
-  Users,
-  CreditCard,
-  Info,
-  FileText,
-  ShieldAlert,
-  HelpCircle,
-  Instagram,
-  Facebook,
-  Linkedin
+  Calculator, ShieldCheck, Zap, Clock, CheckCircle2, ArrowRight, 
+  Menu, X, ChevronRight, Lock, Smartphone, MessageCircle, 
+  Star, Users, CreditCard, Info, FileText, ShieldAlert, HelpCircle,
+  Instagram, Facebook, Linkedin
 } from 'lucide-react';
 
 const LoanLandingPage = () => {
@@ -76,14 +58,10 @@ const LoanLandingPage = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-
-      if (response.ok) {
-        setIsSubmitted(true);
-      } else {
-        alert("Ocorreu um erro ao enviar. Por favor, tente novamente.");
-      }
+      if (response.ok) setIsSubmitted(true);
+      else alert("Erro ao enviar. Tente novamente.");
     } catch (error) {
-      alert("Erro de conexão. Verifique sua internet.");
+      alert("Erro de conexão.");
     }
   };
 
@@ -94,8 +72,7 @@ const LoanLandingPage = () => {
       content: (
         <div className="space-y-4">
           <p className="font-bold text-lg">Tradição, Solidez e Inovação.</p>
-          <p>O Montepio Créditos nasce da necessidade de unir a segurança de uma instituição financeira centenária com a agilidade da era digital. Nossa missão é democratizar o acesso ao crédito consciente, oferecendo taxas justas e processos transparentes.</p>
-          <p>Baseados nos valores de confiança e proximidade com o cliente, trabalhamos para que cada empréstimo seja uma ferramenta de crescimento, seja para quitar dívidas, investir em um negócio ou realizar um sonho pessoal.</p>
+          <p>O Montepio Créditos une a segurança de uma instituição financeira centenária com a agilidade digital.</p>
         </div>
       )
     },
@@ -104,13 +81,8 @@ const LoanLandingPage = () => {
       icon: <ShieldAlert className="text-yellow-500" />,
       content: (
         <div className="space-y-4 text-sm">
-          <p className="font-bold text-lg">Seus dados estão seguros conosco.</p>
-          <p>No Montepio Créditos, a privacidade do cliente é prioridade absoluta. Coletamos apenas as informações estritamente necessárias para a análise de crédito e prevenção a fraudes.</p>
-          <ul className="list-disc pl-5 space-y-2">
-            <li><strong>Criptografia:</strong> Todos os dados são transmitidos via SSL/TLS.</li>
-            <li><strong>Finalidade:</strong> Seus dados são usados exclusivamente para a simulação e aprovação do crédito solicitado.</li>
-            <li><strong>LGPD:</strong> Estamos em total conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</li>
-          </ul>
+          <p className="font-bold text-lg">Seus dados estão seguros.</p>
+          <p>Criptografia SSL e conformidade total com a LGPD.</p>
         </div>
       )
     },
@@ -119,29 +91,18 @@ const LoanLandingPage = () => {
       icon: <FileText className="text-yellow-500" />,
       content: (
         <div className="space-y-4 text-sm">
-          <p className="font-bold text-lg">Regras de Utilização do Serviço.</p>
-          <p>Ao utilizar o simulador e solicitar crédito no Montepio Créditos, você concorda com os seguintes termos:</p>
-          <ul className="list-disc pl-5 space-y-2">
-            <li><strong>Simulação:</strong> Os valores são estimativas e não constituem oferta final.</li>
-            <li><strong>Análise:</strong> A aprovação está sujeita à análise de risco e comprovação de renda.</li>
-            <li><strong>Veracidade:</strong> O usuário deve fornecer informações verdadeiras sob pena de recusa imediata.</li>
-          </ul>
+          <p className="font-bold text-lg">Regras do Serviço.</p>
+          <p>Simulações são estimativas. Aprovação sujeita a análise de crédito.</p>
         </div>
       )
     },
     faq: {
-      title: "Perguntas Frequentes",
+      title: "FAQ",
       icon: <HelpCircle className="text-yellow-500" />,
       content: (
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <p className="font-bold text-slate-900">Quanto tempo demora a aprovação?</p>
-            <p className="text-sm text-slate-600">O retorno ocorre em até 48 horas úteis via WhatsApp.</p>
-          </div>
-          <div className="space-y-2">
-            <p className="font-bold text-slate-900">Como recebo o dinheiro?</p>
-            <p className="text-sm text-slate-600">O valor é depositado via PIX ou TED na conta do titular do CPF.</p>
-          </div>
+        <div className="space-y-4">
+          <p><strong>Prazo:</strong> Até 48h úteis via WhatsApp.</p>
+          <p><strong>Pagamento:</strong> Via PIX ou TED.</p>
         </div>
       )
     }
@@ -150,67 +111,46 @@ const LoanLandingPage = () => {
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
       {activePage && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-300">
-          <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+          <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden">
             <div className="bg-slate-950 p-6 flex justify-between items-center text-white">
               <div className="flex items-center gap-3">
                 {pagesContent[activePage].icon}
                 <h3 className="text-xl font-bold">{pagesContent[activePage].title}</h3>
               </div>
-              <button onClick={() => setActivePage(null)} className="p-2 hover:bg-slate-800 rounded-full transition-colors">
-                <X size={24} />
-              </button>
+              <button onClick={() => setActivePage(null)} className="p-2 hover:bg-slate-800 rounded-full"><X size={24} /></button>
             </div>
-            <div className="p-8 max-h-[70vh] overflow-y-auto text-slate-600 leading-relaxed">
-              {pagesContent[activePage].content}
-            </div>
-            <div className="p-6 bg-slate-50 border-t border-slate-100 text-right">
-              <button onClick={() => setActivePage(null)} className="bg-slate-900 text-white px-6 py-2 rounded-xl font-bold hover:bg-slate-800 transition-all">
-                Fechar
-              </button>
+            <div className="p-8 max-h-[70vh] overflow-y-auto text-slate-600">{pagesContent[activePage].content}</div>
+            <div className="p-6 bg-slate-50 border-t text-right">
+              <button onClick={() => setActivePage(null)} className="bg-slate-900 text-white px-6 py-2 rounded-xl font-bold">Fechar</button>
             </div>
           </div>
         </div>
       )}
 
-      <a 
-        href="https://wa.me/5561347573740" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-[90] bg-[#FFD700] text-slate-900 p-4 rounded-full shadow-2xl hover:bg-yellow-400 transition-all hover:scale-110 animate-bounce-slow group"
-      >
+      <a href="https://wa.me/5561347573740" target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 z-[90] bg-[#FFD700] text-slate-900 p-4 rounded-full shadow-2xl hover:scale-110 transition-all group">
         <MessageCircle size={32} />
-        <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-white text-slate-800 px-3 py-1 rounded-lg text-sm font-bold shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-slate-200">
-          Falar com Consultor
-        </span>
       </a>
 
       <nav className="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-20 items-center">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-[#FFD700] rounded-lg flex items-center justify-center font-bold text-slate-900">M</div>
-              <span className="text-2xl font-bold tracking-tight text-slate-900">
-                Montepio <span className="text-yellow-600">Créditos</span>
-              </span>
-            </div>
-
-            <div className="hidden md:flex items-center gap-8">
-              <a href="#como-funciona" className="text-sm font-medium text-slate-600 hover:text-yellow-600 transition-colors">Como Funciona</a>
-              <a href="#vantagens" className="text-sm font-medium text-slate-600 hover:text-yellow-600 transition-colors">Vantagens</a>
-              <a href="#simulador" className="bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-slate-800 transition-all shadow-md">
-                Simular Agora
-              </a>
-            </div>
-
-            <div className="md:hidden">
-              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 text-slate-600">
-                {isMenuOpen ? <X /> : <Menu />}
-              </button>
-            </div>
+        <div className="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-[#FFD700] rounded-lg flex items-center justify-center font-bold text-slate-900">M</div>
+            <span className="text-2xl font-bold tracking-tight">Montepio <span className="text-yellow-600">Créditos</span></span>
+          </div>
+          <div className="hidden md:flex items-center gap-8">
+            <a href="#como-funciona" className="text-sm font-medium text-slate-600 hover:text-yellow-600 transition-colors">Como Funciona</a>
+            <a href="#vantagens" className="text-sm font-medium text-slate-600 hover:text-yellow-600 transition-colors">Vantagens</a>
+            <a href="#simulador" className="bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-slate-800 transition-all shadow-md">
+              Simular Agora
+            </a>
+          </div>
+          <div className="md:hidden">
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 text-slate-600">
+              {isMenuOpen ? <X /> : <Menu />}
+            </button>
           </div>
         </div>
-
         {isMenuOpen && (
           <div className="md:hidden bg-white border-b border-slate-200 absolute w-full animate-in slide-in-from-top duration-300">
             <div className="px-4 py-6 space-y-4">
@@ -482,7 +422,7 @@ const LoanLandingPage = () => {
                   <p className="text-slate-600 max-w-xs">
                     Sua solicitação entrou em nossa fila de análise. 
                     <br /><br />
-                    <strong className="text-slate-900">Um de nossos consultores entrará em contato com você em até com você em até 48 horas via WhatsApp.</strong>
+                    <strong className="text-slate-900">Um de nossos consultores entrará em contato com você em até 48 horas via WhatsApp.</strong>
                   </p>
                   <button 
                     onClick={() => {setIsSubmitted(false); setFormStep(1);}} 
@@ -616,5 +556,4 @@ const LoanLandingPage = () => {
     </div>
   );
 };
-
 export default LoanLandingPage;
