@@ -3,7 +3,7 @@ import {
   Calculator, ShieldCheck, Zap, Clock, CheckCircle2, ArrowRight, 
   Menu, X, ChevronRight, Lock, Smartphone, MessageCircle, 
   Star, Users, CreditCard, Info, FileText, ShieldAlert, HelpCircle,
-  Instagram, Facebook, Linkedin
+  Share2, Globe, Layout
 } from 'lucide-react';
 
 const LoanLandingPage = () => {
@@ -511,13 +511,13 @@ const LoanLandingPage = () => {
                   <MessageCircle size={20} className="text-yellow-500" />
                 </a>
                 <a href="#" className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors border border-slate-800">
-                  <Instagram size={20} className="text-slate-400" />
+                  <Share2 size={20} className="text-slate-400" />
                 </a>
                 <a href="#" className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors border border-slate-800">
-                  <Facebook size={20} className="text-slate-400" />
+                  <Globe size={20} className="text-slate-400" />
                 </a>
                 <a href="#" className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors border border-slate-800">
-                  <Linkedin size={20} className="text-slate-400" />
+                  <Layout size={20} className="text-slate-400" />
                 </a>
               </div>
             </div>
@@ -556,4 +556,5 @@ const LoanLandingPage = () => {
     </div>
   );
 };
+
 export default LoanLandingPage;
