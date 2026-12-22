@@ -616,4 +616,5 @@ const LoanLandingPage = () => {
     </div>
   );
 };
+
 export default LoanLandingPage;
