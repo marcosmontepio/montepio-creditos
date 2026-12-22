@@ -30,7 +30,6 @@ const LoanLandingPage = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [activePage, setActivePage] = useState(null);
 
-  // Estados para capturar os dados do formulário
   const [formData, setFormData] = useState({
     objetivo: 'Quitar Dívidas',
     renda: '',
@@ -60,8 +59,6 @@ const LoanLandingPage = () => {
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
-    
-    // Montando o corpo da mensagem para o Formspree
     const data = {
       ...formData,
       valor_simulado: `R$ ${loanAmount}`,
@@ -194,7 +191,6 @@ const LoanLandingPage = () => {
                 Montepio <span className="text-yellow-600">Créditos</span>
               </span>
             </div>
-
             <div className="hidden md:flex items-center gap-8">
               <a href="#como-funciona" className="text-sm font-medium text-slate-600 hover:text-yellow-600 transition-colors">Como Funciona</a>
               <a href="#vantagens" className="text-sm font-medium text-slate-600 hover:text-yellow-600 transition-colors">Vantagens</a>
@@ -202,7 +198,6 @@ const LoanLandingPage = () => {
                 Simular Agora
               </a>
             </div>
-
             <div className="md:hidden">
               <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 text-slate-600">
                 {isMenuOpen ? <X /> : <Menu />}
@@ -210,7 +205,6 @@ const LoanLandingPage = () => {
             </div>
           </div>
         </div>
-
         {isMenuOpen && (
           <div className="md:hidden bg-white border-b border-slate-200 absolute w-full animate-in slide-in-from-top duration-300">
             <div className="px-4 py-6 space-y-4">
@@ -508,7 +502,7 @@ const LoanLandingPage = () => {
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { name: "Ricardo Mendes", text: "Precisava de 10k para reformar minha loja. O processo foi absurdamente rápido, dinheiro na conta em 24h!", img: "https://images.pexels.com/photos/36766697/pexels-photo-36766697.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
+              { name: "Ricardo Mendes", text: "Precisava de 10k para reformar minha loja. O processo foi ágil e transparente, com suporte em todas as etapas!", img: "https://images.pexels.com/photos/36766697/pexels-photo-36766697.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
               { name: "Ana Paula Costa", text: "Tinha medo de burocracia, mas o Montepio resolveu tudo pelo celular. Atendimento nota 10.", img: "https://images.pexels.com/photos/39204859/pexels-photo-39204859.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
               { name: "Marcos Oliveira", text: "Consegui organizar todas as minhas dívidas em uma única parcela que cabe no meu bolso. Recomendo!", img: "https://images.pexels.com/photos/36733320/pexels-photo-36733320.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
             ].map((item, idx) => (
@@ -536,7 +530,7 @@ const LoanLandingPage = () => {
             {[
               { step: "01", title: "Simulação Online", desc: "Você define o valor e o prazo. Nossa calculadora mostra a parcela exata.", icon: <Calculator /> },
               { step: "02", title: "Análise de Perfil", desc: "Enviamos seus dados para nossa equipe de crédito analisar em tempo recorde.", icon: <Smartphone /> },
-              { step: "03", title: "Dinheiro na Conta", desc: "Após a assinatura digital,o valor é liberado via PIX ou TED na sua conta bancária.", icon: <CreditCard /> },
+              { step: "03", title: "Liberação do Crédito", desc: "Após a assinatura digital e validação, o valor é liberado na sua conta bancária.", icon: <CreditCard /> },
             ].map((item, idx) => (
               <div key={idx} className="relative z-10 flex flex-col items-center text-center space-y-4 group">
                 <div className="w-20 h-20 bg-white border-4 border-slate-100 text-slate-900 rounded-full flex items-center justify-center shadow-lg group-hover:border-yellow-400 group-hover:text-yellow-600 transition-all duration-300">
@@ -608,5 +602,4 @@ const LoanLandingPage = () => {
     </div>
   );
 };
-
 export default LoanLandingPage;
