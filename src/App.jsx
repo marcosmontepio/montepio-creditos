@@ -462,12 +462,12 @@ const HubeCredLanding = () => {
             </div>
             <div className="space-y-6">
               <h4 className="text-lg font-bold">Contato</h4>
-              <div className="flex flex-col gap-3 text-slate-400"><p className="flex items-center gap-2"><Smartphone size={16} /> (61) 34757-3740</p>
+              <div className="flex flex-col gap-3 text-slate-400"><p className="flex items-center gap-2"><Smartphone size={16} /> (61) 94757-3740</p>
 <p className="flex items-center gap-2"><MessageCircle size={16} /> contato@hubecred.com.br</p>
 <div className="text-xs opacity-60 leading-relaxed pt-2 border-t border-slate-800">
 <p className="font-bold text-slate-300 mb-1">Hube Cred Soluções Financeiras</p>
-<p>CNPJ: 00.000.000/0001-00</p>
-<p>Brasília, DF</p>
+<p></p>
+<p></p>
 </div>
 </div>
 </div>
