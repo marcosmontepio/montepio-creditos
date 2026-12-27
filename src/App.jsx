@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { CreditRegistrationModal, CreditStatus, creditRequest } from './CreditAccess.jsx';
 import { 
   Calculator, ShieldCheck, Zap, Clock, CheckCircle2, ArrowRight, 
   Menu, X, ChevronRight, Lock, Smartphone, MessageCircle, 
@@ -230,6 +231,8 @@ const HubeCredLanding = () => {
   const [formStep, setFormStep] = useState(1);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [activePage, setActivePage] = useState(null);
+  const [pendingCredit, setPendingCredit] = useState(null);
+  const [creditProtocol, setCreditProtocol] = useState('');
 
   const [formData, setFormData] = useState({
     perfil: 'Pessoa Física',
@@ -280,33 +283,15 @@ const HubeCredLanding = () => {
       return;
     }
     
-    // Montagem do objeto de dados para o Formspree
-    const data = {
-      ...formData,
-      valor_simulado: `R$ ${loanAmount}`,
-      prazo_simulado: `${installments}x`,
-      parcela_estimada: monthlyPayment,
-      mensagem: `Nova solicitação de crédito. Perfil: ${formData.perfil}, Valor: R$ ${loanAmount}, Prazo: ${installments}x`
-    };
+    // Na nova área, os dados só são enviados depois da confirmação do e-mail.
+    setPendingCredit({ ...formData, valor: loanAmount, prazo: installments, consentimento: true });
+  };
 
-    try {
-      const response = await fetch("https://formspree.io/f/xppryabj", {
-        method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-          "Accept": "application/json" 
-        },
-        body: JSON.stringify(data),
-      });
-
-      if (response.ok) {
-        setIsSubmitted(true);
-      } else {
-        alert("Ocorreu um erro ao enviar. Por favor, tente novamente.");
-      }
-    } catch (error) {
-      alert("Erro de conexão. Verifique sua internet.");
-    }
+  const registerVerifiedCredit = async (token) => {
+    const result = await creditRequest('registrar', { dados: pendingCredit }, token);
+    setCreditProtocol(result.protocolo);
+    setPendingCredit(null);
+    setIsSubmitted(true);
   };
 
   const pagesContent = {
@@ -361,6 +346,7 @@ const HubeCredLanding = () => {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] font-sans text-[#030D38] overflow-x-hidden">
+      {pendingCredit && <CreditRegistrationModal email={pendingCredit.email} onClose={()=>setPendingCredit(null)} onVerified={registerVerifiedCredit}/>}
       {activePage && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#071846]/80 backdrop-blur-sm">
           <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden">
@@ -386,7 +372,8 @@ const HubeCredLanding = () => {
       <nav className="fixed w-full z-50 bg-white/95 backdrop-blur-lg border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
           <Brand />
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-5">
+            <a href="#contratar" className="text-sm font-semibold text-emerald-700">Contratar Crédito</a>
             <a href="#solucoes" className="text-sm font-medium text-slate-600 hover:text-emerald-600 transition-colors">Soluções</a>
             <a href="#como-funciona" className="text-sm font-medium text-slate-600 hover:text-emerald-600 transition-colors">Como Funciona</a>
             <a href="#simulador" className="bg-gradient-to-r from-[#00CFC0] to-[#00E58A] text-[#030D38] px-6 py-2.5 rounded-full text-sm font-semibold hover:brightness-110 transition-all shadow-md">
@@ -402,6 +389,7 @@ const HubeCredLanding = () => {
         {isMenuOpen && (
           <div className="md:hidden bg-white border-b border-slate-200 absolute w-full animate-in slide-in-from-top duration-300">
             <div className="px-4 py-6 space-y-4">
+              <a href="#contratar" onClick={()=>setIsMenuOpen(false)} className="block text-base font-semibold text-emerald-700 py-2">Contratar Crédito</a>
               <a href="#solucoes" onClick={() => setIsMenuOpen(false)} className="block text-base font-medium text-slate-600 py-2">Soluções</a>
               <a href="#como-funciona" onClick={() => setIsMenuOpen(false)} className="block text-base font-medium text-slate-600 py-2">Como Funciona</a>
               <a href="#simulador" onClick={() => setIsMenuOpen(false)} className="block w-full text-center bg-[#071846] text-white py-3 rounded-xl font-semibold">Simular Agora</a>
@@ -605,11 +593,12 @@ const HubeCredLanding = () => {
                   </div>
                   <h3 className="text-3xl font-bold text-[#030D38]">Solicitação Enviada!</h3>
                   <p className="text-slate-600 max-w-xs">
-                    Recebemos sua solicitação. 
+                    Recebemos sua solicitação. <span className="block text-xs break-all mt-2">Protocolo: {creditProtocol}</span> 
                     <br /><br />
-                    <strong className="text-[#030D38]">Entraremos em contato via WhatsApp em breve.</strong>
+                    <strong className="text-[#030D38]">Acompanhe o resultado pela área de contratação.</strong>
                   </p>
-                  <button onClick={() => {setIsSubmitted(false); setFormStep(1);}} className="text-emerald-600 font-semibold hover:underline">
+                  <a href="#contratar" className="font-bold text-emerald-700 hover:underline">Consultar solicitação</a>
+                  <button onClick={() => {setIsSubmitted(false); setFormStep(1); setCreditProtocol('');}} className="text-emerald-600 font-semibold hover:underline">
                     Nova Simulação
                   </button>
                 </div>
@@ -618,6 +607,8 @@ const HubeCredLanding = () => {
           </div>
         </div>
       </section>
+
+      <CreditStatus />
 
       <section id="como-funciona" className="scroll-mt-20 py-24 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
