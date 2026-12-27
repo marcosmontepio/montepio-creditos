@@ -183,7 +183,7 @@
                     <i data-lucide="file-down" class="w-7 h-7"></i>
                     Gerar PDF e abrir WhatsApp
                 </button>
-                <p class="text-sm text-slate-500 mt-3 max-w-md mx-auto">O PDF será baixado no seu dispositivo. No WhatsApp, anexe o arquivo baixado à mensagem antes de enviar.</p>
+                <p class="text-sm text-slate-500 mt-3 max-w-md mx-auto">Em celulares compatíveis, escolha WhatsApp e o contato para compartilhar o PDF e a mensagem. Se o compartilhamento de arquivos não estiver disponível, o PDF será baixado para anexar manualmente.</p>
                 <button onclick="viewContractCopy()" class="w-full py-4 bg-slate-200 text-slate-700 font-bold rounded-2xl hover:bg-slate-300 transition-all flex items-center justify-center gap-3 mx-auto max-w-md mt-4">
                     <i data-lucide="eye" class="w-6 h-6"></i>
                     Visualizar Cópia do Contrato
@@ -199,9 +199,7 @@
     <script>
         lucide.createIcons();
 
-        // CONFIGURE AQUI o WhatsApp do consultor: país + DDD + número, somente dígitos.
-        // Exemplo fictício: 5511999999999. Substitua pelo número correto.
-        const WHATSAPP_CONSULTOR = "5511999999999";
+        // O destinatário será escolhido pelo usuário no compartilhamento do WhatsApp.
         const TAXA_MENSAL = 0.0289;
 
         const dinheiro = (valor) => Number(valor).toLocaleString('pt-BR', {
@@ -459,47 +457,67 @@
 
             const nomeArquivo = 'Hubcred_Contrato_' +
                 String(d.nome || 'cliente').trim().replace(/[^a-z0-9]+/gi, '_') + '.pdf';
-            pdf.save(nomeArquivo);
-            return true;
+            const blob = pdf.output('blob');
+            return new File([blob], nomeArquivo, { type: 'application/pdf' });
         }
 
-        function enviarContratoWhatsApp() {
+        async function enviarContratoWhatsApp() {
             if (!validarDados()) return;
 
-            if (!/^\d{12,13}$/.test(WHATSAPP_CONSULTOR)) {
-                alert('Configure o numero de WhatsApp do consultor no codigo antes de publicar. Use pais + DDD + numero, somente digitos.');
-                return;
-            }
-
             const d = dadosFormulario();
-            const pdfGerado = gerarPdfContrato();
-            if (!pdfGerado) return;
+            const arquivoPdf = gerarPdfContrato();
+            if (!arquivoPdf) return;
 
             const mensagem = [
-                'SOLICITACAO DE CREDITO - HUBCRED',
+                'SOLICITAÇÃO DE CRÉDITO - HUBCRED',
                 '',
                 `Cliente: ${d.nome}`,
                 `CPF: ${d.cpf}`,
                 `Valor solicitado: R$ ${dinheiro(d.valor)}`,
                 `Parcelamento: ${d.parcelas}x de R$ ${dinheiro(calcularParcela())}`,
                 '',
-                'O PDF do documento foi baixado. Vou anexa-lo a esta conversa para conferencia.',
-                'Solicitacao sujeita a analise e confirmacao formal.'
+                'Encaminho o documento em PDF para conferência.',
+                'Solicitação sujeita à análise e confirmação formal.'
             ].join('\n');
 
-            const url = `https://wa.me/${WHATSAPP_CONSULTOR}?text=${encodeURIComponent(mensagem)}`;
-            const novaAba = window.open(url, '_blank');
+            // Em dispositivos compatíveis, permite escolher o app e o contato,
+            // compartilhando o PDF e a mensagem juntos.
+            try {
+                if (navigator.share && navigator.canShare &&
+                    navigator.canShare({ files: [arquivoPdf] })) {
+                    await navigator.share({
+                        files: [arquivoPdf],
+                        title: 'Solicitação de crédito - Hubcred',
+                        text: mensagem
+                    });
+                    return;
+                }
+            } catch (erro) {
+                if (erro && erro.name === 'AbortError') return;
+                console.warn('Compartilhamento direto indisponível:', erro);
+            }
+
+            // Alternativa para navegadores sem compartilhamento de arquivos.
+            const urlArquivo = URL.createObjectURL(arquivoPdf);
+            const link = document.createElement('a');
+            link.href = urlArquivo;
+            link.download = arquivoPdf.name;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(urlArquivo), 60000);
+
+            const urlWhatsApp = `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
+            const novaAba = window.open(urlWhatsApp, '_blank');
             if (!novaAba) {
-                alert('O PDF foi baixado. O navegador bloqueou a abertura do WhatsApp; abra o WhatsApp e anexe o arquivo baixado.');
+                alert('O PDF foi baixado. Abra o WhatsApp, escolha o contato e anexe o arquivo baixado.');
+            } else {
+                alert('Escolha o contato no WhatsApp. Anexe também o PDF que foi baixado antes de enviar.');
             }
         }
 
         function sendToWhatsApp() {
             if (!validarDados()) return;
-            if (!/^\d{12,13}$/.test(WHATSAPP_CONSULTOR)) {
-                alert('Configure o número de WhatsApp do consultor no código antes de publicar. Use país + DDD + número, somente dígitos.');
-                return;
-            }
             const d = dadosFormulario();
             const parcela = calcularParcela();
             const mensagem = [
@@ -518,8 +536,8 @@
                 '',
                 'Solicitação enviada para análise. A mensagem não confirma aprovação ou liberação do crédito.'
             ].join('\n');
-            const url = `https://wa.me/${WHATSAPP_CONSULTOR}?text=${encodeURIComponent(mensagem)}`;
-            const novaAba = window.open(url, '_blank', 'noopener,noreferrer');
+            const url = `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
+            const novaAba = window.open(url, '_blank');
             if (!novaAba) window.location.href = url;
         }
 
