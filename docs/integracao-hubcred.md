@@ -4,7 +4,7 @@
 
 ## Fluxo preparado
 
-- Depois do formulário do simulador, o cliente confirma o e-mail com um código de seis dígitos; somente então o backend registra uma solicitação em análise, vinculada ao usuário autenticado e com dados cifrados.
+- Depois do formulário do simulador, o cliente confirma o e-mail com um código de oito dígitos; somente então o backend registra uma solicitação em análise, vinculada ao usuário autenticado e com dados cifrados.
 - O menu Contratar Crédito (#contratar) solicita CPF/CNPJ, e-mail e código. O backend valida a sessão pelo Supabase Auth e pesquisa conjuntamente o ID do usuário e a impressão HMAC do documento. Não há busca pública por CPF.
 - A interface mostra protocolo e situação. A contratação digital e a atualização administrativa de resultados ainda não estão implementadas.
 - A integração nesta branch substitui o antigo POST ao Formspree; a produção ainda não foi alterada.
@@ -25,7 +25,7 @@ HTML:
 <p>Não compartilhe este código. Se não solicitou a confirmação, ignore esta mensagem.</p>
 ```
 
-Configure um prazo curto para os códigos e limites de tentativas adequados. Em projetos Free recentes, editar esses modelos requer provedor de e-mail próprio.
+O projeto está configurado para OTP de oito dígitos. Confirme que o tamanho permanece igual ao do formulário e do backend. Configure um prazo curto para os códigos e limites de tentativas adequados. Em projetos Free recentes, editar esses modelos requer provedor de e-mail próprio.
 
 ## 2. Proteção contra abuso
 
@@ -61,3 +61,4 @@ Docs oficiais:
 - https://supabase.com/docs/guides/auth/auth-email-passwordless
 - https://supabase.com/docs/guides/auth/auth-smtp
 - https://supabase.com/docs/guides/auth/auth-captcha
+
