@@ -57,7 +57,7 @@ export function makeCreditHandler(env = process.env, fetcher = fetch) {
       if (body.acao === 'verificar_codigo') {
         const email = normalizeEmail(body.email);
         const token = body.codigo;
-        if (!emailValid(email) || typeof token !== 'string' || !/^\d{6}$/.test(token)) return error('Código inválido ou expirado.', 400);
+        if (!emailValid(email) || typeof token !== 'string' || !/^\d{8}$/.test(token)) return error('Código inválido ou expirado.', 400);
         const r = await invoke('/auth/v1/verify', { method: 'POST', headers: authHeaders, body: JSON.stringify({ email, token, type: 'email' }) });
         if (r.status === 429) return error('Muitas tentativas. Aguarde.', 429);
         if (!r.ok) return error('Código inválido ou expirado.', 400);
@@ -111,3 +111,4 @@ export function makeCreditHandler(env = process.env, fetcher = fetch) {
     } catch { return error('Serviço temporariamente indisponível. Tente mais tarde.', 503); }
   };
 }
+
