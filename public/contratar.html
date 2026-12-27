@@ -6,6 +6,7 @@
     <title>Contratação de Crédito - Hubcred Fintech</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         .step-content { display: none; }
         .step-content.active { display: block; }
@@ -50,7 +51,7 @@
         <!-- Mensagem de Aprovação -->
         <div id="approval-msg" class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-2xl flex items-center gap-3 mb-6 shadow-sm">
             <i data-lucide="check-circle-2" class="text-emerald-600 w-6 h-6 shrink-0"></i>
-            <p class="text-emerald-800 font-medium">Parabéns! Seu crédito foi aprovado. Preencha as informações abaixo para formalizar a contratação.</p>
+            <p class="text-emerald-800 font-medium">Preencha as informações abaixo para simular e formalizar sua solicitação de crédito. A aprovação depende de análise e confirmação pela instituição responsável.</p>
         </div>
 
         <!-- STEP 1: Dados -->
@@ -150,7 +151,7 @@
                 </div>
                 <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100 flex gap-3 mb-6">
                     <i data-lucide="alert-circle" class="text-blue-600 w-5 h-5 shrink-0"></i>
-                    <p class="text-sm text-blue-800">Utilize o dedo ou o mouse para assinar no campo abaixo. Esta assinatura tem validade jurídica.</p>
+                    <p class="text-sm text-blue-800">Utilize o dedo ou o mouse para assinar no campo abaixo. A assinatura registrada nesta página é uma representação eletrônica e pode exigir validação adicional para ter eficácia jurídica.</p>
                 </div>
                 <div class="relative border-2 border-slate-200 rounded-2xl bg-slate-50 overflow-hidden mb-4 shadow-inner">
                     <canvas id="sig-canvas" class="w-full h-64 touch-none cursor-crosshair"></canvas>
@@ -176,19 +177,20 @@
                 </div>
                 
                 <h2 class="text-3xl font-bold mb-4 text-slate-900">Tudo Pronto!</h2>
-                <p class="text-slate-600 mb-8 text-lg">Seu contrato foi gerado e assinado digitalmente com sucesso. <br><strong class="text-slate-900">Agora, envie os dados para o seu consultor para liberar o dinheiro.</strong></p>
+                <p class="text-slate-600 mb-8 text-lg">Sua solicitação foi preenchida. Revise os dados e envie a mensagem ao consultor para análise. O envio não representa aprovação nem garante liberação de crédito.</p>
                 
-                    <button onclick="sendToWhatsApp()" class="w-full py-5 bg-[#25D366] text-white font-bold text-xl rounded-2xl hover:bg-[#20ba5a] transition-all shadow-lg flex items-center justify-center gap-3 mx-auto max-w-md">
-                        <i data-lucide="share-2" class="w-7 h-7"></i>
-                        Compartilhar via WhatsApp
-                     </button>
-                     <button onclick="viewContractCopy()" class="w-full py-4 bg-slate-200 text-slate-700 font-bold rounded-2xl hover:bg-slate-300 transition-all flex items-center justify-center gap-3 mx-auto max-w-md mt-4">
-                         <i data-lucide="eye" class="w-6 h-6"></i>
-                         Visualizar Cópia do Contrato
-                     </button>
-                 <div class="mt-8 flex items-center justify-center gap-2 text-slate-400 text-sm">
+                <button onclick="enviarContratoWhatsApp()" class="w-full py-5 bg-[#25D366] text-white font-bold text-xl rounded-2xl hover:bg-[#20ba5a] transition-all shadow-lg flex items-center justify-center gap-3 mx-auto max-w-md">
+                    <i data-lucide="file-down" class="w-7 h-7"></i>
+                    Gerar PDF e abrir WhatsApp
+                </button>
+                <p class="text-sm text-slate-500 mt-3 max-w-md mx-auto">O PDF será baixado no seu dispositivo. No WhatsApp, anexe o arquivo baixado à mensagem antes de enviar.</p>
+                <button onclick="viewContractCopy()" class="w-full py-4 bg-slate-200 text-slate-700 font-bold rounded-2xl hover:bg-slate-300 transition-all flex items-center justify-center gap-3 mx-auto max-w-md mt-4">
+                    <i data-lucide="eye" class="w-6 h-6"></i>
+                    Visualizar Cópia do Contrato
+                </button>
+                <div class="mt-8 flex items-center justify-center gap-2 text-slate-400 text-sm">
                     <i data-lucide="shield-check" class="w-4 h-4"></i>
-                    Documento autenticado e arquivado no sistema
+                    Documento gerado nesta página; não há armazenamento automático no servidor
                 </div>
             </div>
         </div>
@@ -196,84 +198,85 @@
 
     <script>
         lucide.createIcons();
-        // Inicialização de ícones e valores
-        lucide.createIcons();
-        calcularParcela();
-    function getFormattedValue(val) {
-        return parseFloat(val).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
 
-    function calcularParcela() {
-        const valorInput = document.getElementById('valor').value;
-        const valor = parseFloat(valorInput);
-        const parcelas = parseInt(document.getElementById('parcelas').value);
-        const taxa = 0.0289; 
-        
-        if (!isNaN(valor) && valor > 0 && !isNaN(parcelas) && parcelas > 0) {
-            const parcela = (valor * taxa) / (1 - Math.pow(1 + taxa, -parcelas));
-            const formatted = parcela.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            document.getElementById('display-parcela').innerText = formatted;
+        // CONFIGURE AQUI o WhatsApp do consultor: país + DDD + número, somente dígitos.
+        // Exemplo fictício: 5511999999999. Substitua pelo número correto.
+        const WHATSAPP_CONSULTOR = "5511999999999";
+        const TAXA_MENSAL = 0.0289;
+
+        const dinheiro = (valor) => Number(valor).toLocaleString('pt-BR', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        function getFormattedValue(valor) {
+            return dinheiro(valor);
+        }
+
+        function calcularParcela() {
+            const valor = Number(document.getElementById('valor').value);
+            const parcelas = Number(document.getElementById('parcelas').value);
+            const display = document.getElementById('display-parcela');
+
+            if (!Number.isFinite(valor) || valor <= 0 || !Number.isInteger(parcelas) || parcelas <= 0) {
+                display.textContent = '0,00';
+                return 0;
+            }
+
+            // Fórmula Price: prestação = PV * i / (1 - (1+i)^-n)
+            const parcela = valor * TAXA_MENSAL / (1 - Math.pow(1 + TAXA_MENSAL, -parcelas));
+            display.textContent = dinheiro(parcela);
             return parcela;
         }
-        document.getElementById('display-parcela').innerText = "0,00";
-        return 0;
-    }
 
-    function goToStep(step) {
-        if (step === 2) {
-            const nome = document.getElementById('nome').value;
-            const cpf = document.getElementById('cpf').value;
-            const valor = document.getElementById('valor').value;
-            const parcelas = document.getElementById('parcelas').value;
-            const banco = document.getElementById('banco').value;
-            const agencia = document.getElementById('agencia').value;
-            const conta = document.getElementById('conta').value;
+        function dadosFormulario() {
+            return {
+                nome: document.getElementById('nome').value.trim(),
+                cpf: document.getElementById('cpf').value.trim(),
+                valor: Number(document.getElementById('valor').value),
+                parcelas: Number(document.getElementById('parcelas').value),
+                banco: document.getElementById('banco').value.trim(),
+                agencia: document.getElementById('agencia').value.trim(),
+                conta: document.getElementById('conta').value.trim()
+            };
+        }
 
-            if (!nome || !valor || !cpf) { 
-                alert('Por favor, preencha Nome, CPF e Valor para gerar o contrato'); 
-                return; 
+        function validarDados() {
+            const d = dadosFormulario();
+            if (!d.nome || !d.cpf || !Number.isFinite(d.valor) || d.valor <= 0) {
+                alert('Preencha nome, CPF e um valor de empréstimo válido.');
+                return false;
             }
-            
-            const parcelaValorNum = calcularParcela();
-            const parcelaValorFormatada = parcelaValorNum.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            
-            document.getElementById('contract-nome').innerText = nome;
-            document.getElementById('contract-cpf').innerText = cpf;
-            document.getElementById('contract-valor').innerText = 'R$ ' + getFormattedValue(valor);
-            document.getElementById('contract-parcelas').innerText = parcelas;
-            document.getElementById('contract-parcela-valor').innerText = 'R$ ' + parcelaValorFormatada;
-            document.getElementById('contract-banco').innerText = `${banco}, Ag: ${agencia}, Cc: ${conta}`;
-            document.getElementById('contract-date').innerText = new Date().toLocaleDateString('pt-BR');
+            if (!d.parcelas || calcularParcela() <= 0) {
+                alert('Confira o valor e a quantidade de parcelas.');
+                return false;
+            }
+            return true;
         }
 
-        if (step === 3 && !document.getElementById('accept-terms').checked) {
-            alert('Você precisa aceitar os termos do contrato');
-            return;
-        }
-
-        document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
-        document.getElementById('step' + step).classList.add('active');
-        
-        if (step >= 2) {
-            document.getElementById('step2-icon').className = 'w-10 h-10 rounded-full flex items-center justify-center font-bold transition-all bg-slate-900 text-emerald-400 ring-4 ring-slate-200';
-            document.getElementById('line1').className = 'flex-1 h-1 mx-2 rounded bg-slate-900';
-        }
-        if (step >= 3) {
-            document.getElementById('step3-icon').className = 'w-10 h-10 rounded-full flex items-center justify-center font-bold transition-all bg-slate-900 text-emerald-400 ring-4 ring-slate-200';
-            document.getElementById('line2').className = 'flex-1 h-1 mx-2 rounded bg-slate-900';
-        }
-        
-        if (step === 3) initCanvas();
-    }
+        function goToStep(step) {
+            if (step === 2) {
+                if (!validarDados()) return;
+                const d = dadosFormulario();
+                const valorParcela = calcularParcela();
+                document.getElementById('contract-nome').textContent = d.nome;
+                document.getElementById('contract-cpf').textContent = d.cpf;
+                document.getElementById('contract-valor').textContent = 'R$ ' + dinheiro(d.valor);
+                document.getElementById('contract-parcelas').textContent = d.parcelas;
+                document.getElementById('contract-parcela-valor').textContent = 'R$ ' + dinheiro(valorParcela);
+                document.getElementById('contract-banco').textContent = `${d.banco || 'Não informado'}, Ag: ${d.agencia || 'Não informada'}, Conta: ${d.conta || 'Não informada'}`;
+                document.getElementById('contract-date').textContent = new Date().toLocaleDateString('pt-BR');
+            }
 
             if (step === 3 && !document.getElementById('accept-terms').checked) {
-                alert('Você precisa aceitar os termos do contrato');
+                alert('Você precisa confirmar que leu os termos antes de prosseguir.');
                 return;
             }
 
             document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
-            document.getElementById('step' + step).classList.add('active');
-            
+            const destino = document.getElementById('step' + step);
+            if (destino) destino.classList.add('active');
+
             if (step >= 2) {
                 document.getElementById('step2-icon').className = 'w-10 h-10 rounded-full flex items-center justify-center font-bold transition-all bg-slate-900 text-emerald-400 ring-4 ring-slate-200';
                 document.getElementById('line1').className = 'flex-1 h-1 mx-2 rounded bg-slate-900';
@@ -281,134 +284,288 @@
             if (step >= 3) {
                 document.getElementById('step3-icon').className = 'w-10 h-10 rounded-full flex items-center justify-center font-bold transition-all bg-slate-900 text-emerald-400 ring-4 ring-slate-200';
                 document.getElementById('line2').className = 'flex-1 h-1 mx-2 rounded bg-slate-900';
+                initCanvas();
             }
-            
-            if (step === 3) initCanvas();
         }
 
-        let canvas, ctx, drawing = false;
+        let canvas = null;
+        let ctx = null;
+        let drawing = false;
+        let hasSignature = false;
+        let canvasInitialized = false;
+
         function initCanvas() {
             canvas = document.getElementById('sig-canvas');
-            ctx = canvas.getContext('2d');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
             const ratio = window.devicePixelRatio || 1;
-            canvas.width = canvas.offsetWidth * ratio;
-            canvas.height = canvas.offsetHeight * ratio;
-            ctx.scale(ratio, ratio);
+            const previous = hasSignature ? canvas.toDataURL() : null;
+            canvas.width = Math.max(1, Math.round(rect.width * ratio));
+            canvas.height = Math.max(1, Math.round(rect.height * ratio));
+            ctx = canvas.getContext('2d');
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
             ctx.strokeStyle = '#0f172a';
             ctx.lineWidth = 3;
             ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
 
-            const start = (e) => {
-                drawing = true;
-                ctx.beginPath();
-                const pos = getPos(e);
-                ctx.moveTo(pos.x, pos.y);
-            };
-            const move = (e) => {
-                if (!drawing) return;
-                const pos = getPos(e);
-                ctx.lineTo(pos.x, pos.y);
-                ctx.stroke();
-            };
-            const stop = () => { drawing = false; };
-
-            canvas.addEventListener('mousedown', start);
-            canvas.addEventListener('mousemove', move);
-            window.addEventListener('mouseup', stop);
-            canvas.addEventListener('touchstart', start);
-            canvas.addEventListener('touchmove', move);
-            canvas.addEventListener('touchend', stop);
+            if (!canvasInitialized) {
+                canvas.addEventListener('pointerdown', (e) => {
+                    e.preventDefault();
+                    drawing = true;
+                    hasSignature = true;
+                    canvas.setPointerCapture(e.pointerId);
+                    const pos = getPos(e);
+                    ctx.beginPath();
+                    ctx.moveTo(pos.x, pos.y);
+                });
+                canvas.addEventListener('pointermove', (e) => {
+                    if (!drawing) return;
+                    e.preventDefault();
+                    const pos = getPos(e);
+                    ctx.lineTo(pos.x, pos.y);
+                    ctx.stroke();
+                });
+                const stopDrawing = () => { drawing = false; };
+                canvas.addEventListener('pointerup', stopDrawing);
+                canvas.addEventListener('pointercancel', stopDrawing);
+                canvas.addEventListener('lostpointercapture', stopDrawing);
+                canvasInitialized = true;
+            }
+            // A tela é dimensionada ao entrar na etapa; a assinatura é feita depois.
+            if (!previous) hasSignature = false;
         }
 
         function getPos(e) {
             const rect = canvas.getBoundingClientRect();
-            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
-            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
-            return { x: clientX - rect.left, y: clientY - rect.top };
+            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
         }
 
         function clearCanvas() {
+            if (!ctx || !canvas) return;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasSignature = false;
         }
 
         function finish() {
+            if (!hasSignature) {
+                alert('Faça sua assinatura no campo indicado antes de continuar.');
+                return;
+            }
             document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
             document.getElementById('progress-header').style.display = 'none';
             document.getElementById('approval-msg').style.display = 'none';
             document.getElementById('success').classList.add('active');
         }
 
+        function gerarPdfContrato() {
+            if (!validarDados()) return false;
+
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                alert('Não foi possível carregar o gerador de PDF. Verifique sua conexão e tente novamente.');
+                return false;
+            }
+
+            const d = dadosFormulario();
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
+            const margem = 18;
+            const largura = 174;
+            let y = 20;
+            const data = new Date().toLocaleDateString('pt-BR');
+            const valorParcela = dinheiro(calcularParcela());
+
+            pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(16);
+            pdf.text('HUBCRED - SOLICITACAO DE CREDITO', 105, y, { align: 'center' });
+            y += 9;
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(9);
+            pdf.text('Documento para conferencia da solicitacao - nao representa aprovacao de credito.', 105, y, { align: 'center' });
+            y += 12;
+
+            pdf.setDrawColor(16, 185, 129);
+            pdf.line(margem, y, 192, y);
+            y += 10;
+
+            const linhas = [
+                ['DADOS DO SOLICITANTE', ''],
+                ['Nome: ', d.nome],
+                ['CPF: ', d.cpf],
+                ['Valor solicitado: ', 'R$ ' + dinheiro(d.valor)],
+                ['Parcelamento: ', d.parcelas + ' parcelas estimadas de R$ ' + valorParcela],
+                ['Taxa usada na simulacao: ', '2,89% ao mes - sistema Price'],
+                ['', ''],
+                ['DADOS BANCARIOS INFORMADOS', ''],
+                ['Banco: ', d.banco || 'Nao informado'],
+                ['Agencia: ', d.agencia || 'Nao informada'],
+                ['Conta: ', d.conta || 'Nao informada'],
+                ['', ''],
+                ['CONDICOES E OBSERVACOES', ''],
+                ['', 'A simulacao e estimativa e pode nao incluir IOF, tarifas, seguros ou outros custos.'],
+                ['', 'O custo efetivo total (CET), as condicoes finais e a aprovacao devem ser confirmados formalmente pela instituicao responsavel.'],
+                ['', 'Este documento nao comprova aprovacao, contratacao definitiva ou garantia de liberacao de recursos.'],
+                ['', ''],
+                ['Data de emissao: ', data]
+            ];
+
+            linhas.forEach(([rotulo, conteudo]) => {
+                if (y > 255) {
+                    pdf.addPage();
+                    y = 20;
+                }
+                if (rotulo && !conteudo) {
+                    pdf.setFont('helvetica', 'bold');
+                    pdf.setFontSize(11);
+                    pdf.text(rotulo, margem, y);
+                    y += 7;
+                } else if (rotulo || conteudo) {
+                    pdf.setFont('helvetica', 'normal');
+                    pdf.setFontSize(10);
+                    const texto = rotulo + conteudo;
+                    const quebrado = pdf.splitTextToSize(texto, largura);
+                    pdf.text(quebrado, margem, y);
+                    y += (quebrado.length * 5) + 2;
+                } else {
+                    y += 4;
+                }
+            });
+
+            const assinatura = canvas ? canvas.toDataURL('image/png') : '';
+            if (assinatura && assinatura.length > 1000) {
+                if (y > 225) {
+                    pdf.addPage();
+                    y = 20;
+                }
+                y += 8;
+                pdf.setFont('helvetica', 'bold');
+                pdf.setFontSize(11);
+                pdf.text('REGISTRO GRAFICO DA ASSINATURA', margem, y);
+                y += 5;
+                pdf.addImage(assinatura, 'PNG', margem, y, 75, 30);
+                y += 35;
+                pdf.setFont('helvetica', 'normal');
+                pdf.setFontSize(8);
+                pdf.text('Assinatura desenhada nesta pagina em ' + data + '. A autoria e validade juridica devem ser verificadas por procedimento adequado.', margem, y, { maxWidth: largura });
+            } else {
+                if (y > 255) {
+                    pdf.addPage();
+                    y = 20;
+                }
+                pdf.setFont('helvetica', 'italic');
+                pdf.setFontSize(9);
+                pdf.text('Nenhuma imagem de assinatura foi registrada.', margem, y);
+            }
+
+            const nomeArquivo = 'Hubcred_Contrato_' +
+                String(d.nome || 'cliente').trim().replace(/[^a-z0-9]+/gi, '_') + '.pdf';
+            pdf.save(nomeArquivo);
+            return true;
+        }
+
+        function enviarContratoWhatsApp() {
+            if (!validarDados()) return;
+
+            if (!/^\d{12,13}$/.test(WHATSAPP_CONSULTOR)) {
+                alert('Configure o numero de WhatsApp do consultor no codigo antes de publicar. Use pais + DDD + numero, somente digitos.');
+                return;
+            }
+
+            const d = dadosFormulario();
+            const pdfGerado = gerarPdfContrato();
+            if (!pdfGerado) return;
+
+            const mensagem = [
+                'SOLICITACAO DE CREDITO - HUBCRED',
+                '',
+                `Cliente: ${d.nome}`,
+                `CPF: ${d.cpf}`,
+                `Valor solicitado: R$ ${dinheiro(d.valor)}`,
+                `Parcelamento: ${d.parcelas}x de R$ ${dinheiro(calcularParcela())}`,
+                '',
+                'O PDF do documento foi baixado. Vou anexa-lo a esta conversa para conferencia.',
+                'Solicitacao sujeita a analise e confirmacao formal.'
+            ].join('\n');
+
+            const url = `https://wa.me/${WHATSAPP_CONSULTOR}?text=${encodeURIComponent(mensagem)}`;
+            const novaAba = window.open(url, '_blank');
+            if (!novaAba) {
+                alert('O PDF foi baixado. O navegador bloqueou a abertura do WhatsApp; abra o WhatsApp e anexe o arquivo baixado.');
+            }
+        }
+
         function sendToWhatsApp() {
-            const nome = document.getElementById('nome').value;
-            const cpf = document.getElementById('cpf').value;
-            const valor = document.getElementById('valor').value;
-            const parcelas = document.getElementById('parcelas').value;
-            const banco = document.getElementById('banco').value;
-            const agencia = document.getElementById('agencia').value;
-            const conta = document.getElementById('conta').value;
-            const parcelaVal = calcularParcela();
-
-            const mensagem = `*CONTRATO ASSINADO DIGITALMENTE* ✅%0A%0A` +
-                             `*Empresa:* Hubcred Fintech LTDA%0A` +
-                             `*Cliente:* ${nome}%0A` +
-                             `*CPF:* ${cpf}%0A` +
-                             `*Valor:* R$ ${valor}%0A` +
-                             `*Parcelas:* ${parcelas}x de R$ ${parcelaVal}%0A%0A` +
-                             `*Dados Bancários:*%0A` +
-                             `Banco: ${banco}%0A` +
-                             `Agência: ${agencia}%0A` +
-                             `Conta: ${conta}%0A%0A` +
-                              `_O contrato foi assinado digitalmente e está arquivado no sistema._`;
-
-            window.open(`https://api.whatsapp.com/send?text=${mensagem}`, '_blank');
+            if (!validarDados()) return;
+            if (!/^\d{12,13}$/.test(WHATSAPP_CONSULTOR)) {
+                alert('Configure o número de WhatsApp do consultor no código antes de publicar. Use país + DDD + número, somente dígitos.');
+                return;
+            }
+            const d = dadosFormulario();
+            const parcela = calcularParcela();
+            const mensagem = [
+                'SOLICITAÇÃO DE CRÉDITO - HUBCRED',
+                '',
+                `Cliente: ${d.nome}`,
+                `CPF: ${d.cpf}`,
+                `Valor solicitado: R$ ${dinheiro(d.valor)}`,
+                `Parcelamento: ${d.parcelas}x de R$ ${dinheiro(parcela)}`,
+                `Taxa informada: 2,89% ao mês`,
+                '',
+                'Dados bancários informados:',
+                `Banco: ${d.banco || 'Não informado'}`,
+                `Agência: ${d.agencia || 'Não informada'}`,
+                `Conta: ${d.conta || 'Não informada'}`,
+                '',
+                'Solicitação enviada para análise. A mensagem não confirma aprovação ou liberação do crédito.'
+            ].join('\n');
+            const url = `https://wa.me/${WHATSAPP_CONSULTOR}?text=${encodeURIComponent(mensagem)}`;
+            const novaAba = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!novaAba) window.location.href = url;
         }
 
         function viewContractCopy() {
-            const nome = document.getElementById('nome').value;
-            const cpf = document.getElementById('cpf').value;
-            const valor = document.getElementById('valor').value;
-            const parcelas = document.getElementById('parcelas').value;
-            const banco = document.getElementById('banco').value;
-            const agencia = document.getElementById('agencia').value;
-            const conta = document.getElementById('conta').value;
-            const parcelaVal = calcularParcela();
+            if (!validarDados()) return;
+            const d = dadosFormulario();
+            const parcelaVal = dinheiro(calcularParcela());
             const data = new Date().toLocaleDateString('pt-BR');
-            const assinaturaImg = canvas.toDataURL();
+            const assinaturaImg = canvas ? canvas.toDataURL('image/png') : '';
+            const contratoHtml = `<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cópia do Contrato - Hubcred</title><style>
+body{font-family:Georgia,serif;padding:32px;line-height:1.6;color:#333;max-width:800px;margin:auto}.header{text-align:center;border-bottom:2px solid #000;padding-bottom:20px;margin-bottom:30px}.content{text-align:justify}.signature-box{margin-top:40px;text-align:center;border:1px solid #ccc;padding:20px;max-width:320px;margin-left:auto;margin-right:auto}.signature-img{max-width:100%;height:auto}.footer{margin-top:40px;text-align:center;font-size:12px;color:#666}strong{color:#000}@media print{button{display:none}}
+</style></head><body>
+<div class="header"><h1>CONTRATO DE FINANCIAMENTO DE CRÉDITO PESSOAL</h1><p>Hubcred Fintech LTDA | CNPJ: 24.261.708/0001-64</p></div>
+<div class="content">
+<p>Pelo presente instrumento, de um lado a <strong>Hubcred Fintech LTDA</strong>, inscrita no CNPJ sob o nº <strong>24.261.708/0001-64</strong>, doravante denominada CREDORA, e de outro lado o(a) Sr(a). <strong>${escapeHtml(d.nome)}</strong>, inscrito(a) no CPF sob o nº <strong>${escapeHtml(d.cpf)}</strong>, doravante denominado(a) TOMADOR(A).</p>
+<p><strong>CLÁUSULA PRIMEIRA:</strong> O objeto deste instrumento é a solicitação de crédito no valor de R$ ${dinheiro(d.valor)}.</p>
+<p><strong>CLÁUSULA SEGUNDA:</strong> Simulação de pagamento em ${d.parcelas} parcelas mensais estimadas de R$ ${parcelaVal} cada.</p>
+<p><strong>CLÁUSULA TERCEIRA:</strong> A simulação considera taxa de 2,89% ao mês, pelo sistema Price. Taxa, encargos, CET, condições e aprovação devem ser confirmados formalmente pela instituição responsável antes da contratação.</p>
+<p><strong>CLÁUSULA QUARTA:</strong> A solicitação está sujeita à análise cadastral e documental. Este documento, isoladamente, não comprova aprovação nem garante liberação de recursos.</p>
+<p><strong>CLÁUSULA QUINTA:</strong> Dados bancários informados: ${escapeHtml(d.banco || 'Não informado')}, Agência: ${escapeHtml(d.agencia || 'Não informada')}, Conta: ${escapeHtml(d.conta || 'Não informada')}.</p>
+</div>
+<div class="signature-box"><p><strong>Registro gráfico da assinatura</strong></p>${assinaturaImg ? `<img src="${assinaturaImg}" class="signature-img" alt="Assinatura desenhada">` : '<p>Assinatura não disponível.</p>'}<p style="font-size:10px">Registro realizado em ${data}. A validade e autoria da assinatura devem ser verificadas por meio adequado.</p></div>
+<div class="footer">Documento gerado nesta página. Não há armazenamento automático no servidor.</div>
+<p style="text-align:center"><button onclick="window.print()">Imprimir / Salvar em PDF</button></p>
+</body></html>`;
+            const janela = window.open('', '_blank');
+            if (!janela) {
+                alert('Permita pop-ups para visualizar a cópia do documento.');
+                return;
+            }
+            janela.document.open();
+            janela.document.write(contratoHtml);
+            janela.document.close();
+        }
 
-            const contratoHtml = `
-                <html>
-                <head>
-                    <title>Cópia do Contrato - Hubcred</title>
-                    <style>
-                        body { font-family: 'Georgia', serif; padding: 40px; line-height: 1.6; color: #333; max-width: 800px; margin: auto; }
-                        .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 30px; }
-                        .content { text-align: justify; }
-                        .signature-box { margin-top: 50px; text-align: center; border: 1px solid #ccc; padding: 20px; width: 300px; margin-left: auto; margin-right: auto; }
-                        .signature-img { max-width: 100%; height: auto; }
-                        .footer { margin-top: 40px; text-align: center; font-size: 12px; color: #666; }
-                        strong { color: #000; }
-                    </style>
-                </head>
-                <body>
-                    <div class="header">
-                        <h1>CONTRATO DE FINANCIAMENTO DE CRÉDITO PESSOAL</h1>
-                        <p>Hubcred Fintech LTDA | CNPJ: 24.261.708/0001-64</p>
-                    </div>
-                    <div class="content">
-                        <p>Pelo presente instrumento, de um lado a <strong>Hubcred Fintech LTDA</strong>, inscrita no CNPJ sob o nº <strong>24.261.708/0001-64</strong>, doravante denominada CREDORA, e de outro lado o(a) Sr(a). <strong>${nome}</strong>, inscrito(a) no CPF sob o nº <strong>${cpf}</strong>, doravante denominado(a) TOMADOR(A).</p>
-                        <p><strong>CLÁUSULA PRIMEIRA:</strong> O objeto deste contrato é a concessão de um empréstimo no valor total de R$ ${parseFloat(valor).toLocaleString('pt-BR', {minimumFractionDigits: 2})}.</p>
-                        <p><strong>CLÁUSULA SEGUNDA:</strong> O TOMADOR(A) compromete-se a restituir o valor emprestado em ${parcelas} parcelas mensais e sucessivas, no valor de R$ ${parcelaVal} cada.</p>
-                        <p><strong>CLÁUSULA TERCEIRA:</strong> A taxa de juros aplicada é de 2,89% ao mês, calculada sob a Tabela Price.</p>
-                        <p><strong>CLÁUSULA QUARTA:</strong> A liberação do crédito está condicionada à validação final dos documentos de identificação.</p>
-                        <p><strong>CLÁUSULA QUINTA:</strong> O crédito será depositado na conta: ${banco}, Ag: ${agencia}, Cc: ${conta}.</p>
-                    </div>
-                    <div class="signature-box">
-                        <p><strong>Assinatura Digital do Tomador</strong></p>
-                        <img src="${assinaturaImg}" class="signature-img">
-                        <p style="font-size: 10px;">Autenticado digitalmente em ${data}</p>
-                    </div>
-                    <div class="footer">
-                        Documento gerado automaticamente pelo sistema Hubcred Fintech.
-                    </div>
-                </body>
-                </html>
+        function escapeHtml(valor) {
+            return String(valor).replace(/[&<>"']/g, (char) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[char]));
+        }
+
+        // Atualiza a estimativa também se os campos forem alterados via teclado ou seleção.
+        document.getElementById('valor').addEventListener('input', calcularParcela);
+        document.getElementById('parcelas').addEventListener('change', calcularParcela);
+    </script>
+</body>
+</html>
