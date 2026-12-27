@@ -63,3 +63,22 @@ test('registro ignora status externo, vincula identidade e grava apenas dado cif
   assert.equal(r.status,201);
   assert.ok(inserted);
 });
+
+
+test('verifica OTP de oito dígitos e rejeita comprimentos divergentes', async () => {
+  let calls=0;
+  const handler=makeCreditHandler(env,async (url,init)=>{
+    calls++;
+    assert.ok(url.endsWith('/auth/v1/verify'));
+    assert.deepEqual(JSON.parse(init.body),{email:user.email,token:'12345678',type:'email'});
+    return Response.json({access_token:'token-teste-para-otp',user});
+  });
+  for (const codigo of ['123456','123456789','1234abcd']) {
+    assert.equal((await handler(createReq({acao:'verificar_codigo',email:user.email,codigo},false))).status,400);
+  }
+  assert.equal(calls,0);
+  const r=await handler(createReq({acao:'verificar_codigo',email:user.email,codigo:'12345678'},false));
+  assert.equal(r.status,200);
+  assert.equal((await r.json()).token,'token-teste-para-otp');
+  assert.equal(calls,1);
+});
