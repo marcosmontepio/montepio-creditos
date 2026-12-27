@@ -113,10 +113,10 @@ export function CreditEmailAccess({ mode, initialEmail = '', onVerified }) {
         <button type="submit" className={button} disabled={busy || !captcha}>{busy?'Enviando…':'Enviar código por e-mail'}</button>
       </form> : <form onSubmit={verify} className="space-y-4">
         <div className="flex items-center gap-3 rounded-xl bg-emerald-50 p-3 text-emerald-800"><Mail size={20}/><p className="text-sm break-all">Verifique a caixa de entrada de {email}</p></div>
-        <label className="block space-y-2"><span className="text-sm font-semibold">Código de 6 dígitos</span>
-          <input className={field+' text-center text-2xl tracking-widest'} type="text" inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{6}" maxLength={6} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,''))}/>
+        <label className="block space-y-2"><span className="text-sm font-semibold">Código de 8 dígitos</span>
+          <input className={field+' text-center text-2xl tracking-widest'} type="text" inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{8}" maxLength={8} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,''))}/>
         </label>
-        <button className={button} disabled={busy || code.length!==6} type="submit">{busy?'Confirmando…':'Confirmar código'}</button>
+        <button className={button} disabled={busy || code.length!==8} type="submit">{busy?'Confirmando…':'Confirmar código'}</button>
         <button type="button" className="text-emerald-700 text-sm font-semibold disabled:opacity-50" disabled={busy || remaining>0} onClick={()=>{setSent(false);setCode('');setMessage('');}}>{remaining>0?'Reenviar em '+remaining+'s':'Solicitar novo código'}</button>
       </form>}
       {message && <p role="status" className="text-sm text-slate-600 break-words">{message}</p>}
@@ -180,3 +180,4 @@ export function CreditStatus() {
     </div>
   </section>;
 }
+
