@@ -3,7 +3,7 @@ import {
   Calculator, ShieldCheck, Zap, Clock, CheckCircle2, ArrowRight, 
   Menu, X, ChevronRight, Lock, Smartphone, MessageCircle, 
   Star, Users, CreditCard, Info, FileText, ShieldAlert, HelpCircle,
-  Building2, UserCheck, Briefcase, Wallet, Share2, Globe
+  Building2, UserCheck, Briefcase, Wallet, Share2, Globe, Layout
 } from 'lucide-react';
 
 const HubeCredLanding = () => {
@@ -26,7 +26,8 @@ const HubeCredLanding = () => {
   });
 
   useEffect(() => {
-    const monthlyRate = 0.0289;
+    // Taxa de 2,89% ao mês conforme solicitado
+    const monthlyRate = 0.0289; 
     const payment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, installments)) / 
                    (Math.pow(1 + monthlyRate, installments) - 1);
     
@@ -45,45 +46,35 @@ const HubeCredLanding = () => {
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
+    
+    // Montagem do objeto de dados para o Formspree
     const data = {
       ...formData,
       valor_simulado: `R$ ${loanAmount}`,
       prazo_simulado: `${installments}x`,
       parcela_estimada: monthlyPayment,
+      mensagem: `Nova solicitação de crédito. Perfil: ${formData.perfil}, Valor: R$ ${loanAmount}, Prazo: ${installments}x`
     };
 
     try {
       const response = await fetch("https://formspree.io/f/xppryabj", {
         method: "POST",
         headers: { 
-          "Accept": "application/json",
-          "Content-Type": "application/json" 
+          "Content-Type": "application/json",
+          "Accept": "application/json" 
         },
         body: JSON.stringify(data),
       });
-      if (response.ok) setIsSubmitted(true);
-      else alert("Erro ao enviar. Tente novamente.");
+
+      if (response.ok) {
+        setIsSubmitted(true);
+      } else {
+        alert("Ocorreu um erro ao enviar. Por favor, tente novamente.");
+      }
     } catch (error) {
-      alert("Erro de conexão.");
+      alert("Erro de conexão. Verifique sua internet.");
     }
   };
-
-  // Logo fiel à imagem enviada (Azul Profundo e Verde Esmeralda)
-  const Logo = ({ className = "h-10" }) => (
-    <div className={`flex items-center gap-3 ${className}`}>
-      <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Parte Azul Profundo */}
-        <path d="M35 25C35 20 30 15 25 15V45C25 50 30 55 35 55H50V40C50 35 45 30 40 30H35V25Z" fill="#0F172A" />
-        {/* Parte Verde Esmeralda */}
-        <path d="M65 75C65 80 60 85 55 85V55C55 50 60 45 65 45H50V60C50 55 55 50 60 50H65V55Z" fill="#10B981" />
-        {/* Conexão Central */}
-        <path d="M40 40C40 40 50 40 60 40M40 60C40 60 50 60 60 60" stroke="#0F172A" strokeWidth="6" strokeLinecap="round" />
-      </svg>
-      <span className="text-2xl font-bold tracking-tight text-slate-900">
-        hube <span className="text-emerald-500">cred</span>
-      </span>
-    </div>
-  );
 
   const pagesContent = {
     sobre: {
@@ -161,7 +152,12 @@ const HubeCredLanding = () => {
 
       <nav className="fixed w-full z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
-          <Logo />
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center text-white font-black text-xl">H</div>
+            <span className="text-2xl font-bold tracking-tight text-slate-900">
+              hube <span className="text-emerald-500">cred</span>
+            </span>
+          </div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#solucoes" className="text-sm font-medium text-slate-600 hover:text-emerald-600 transition-colors">Soluções</a>
             <a href="#como-funciona" className="text-sm font-medium text-slate-600 hover:text-emerald-600 transition-colors">Como Funciona</a>
@@ -219,9 +215,9 @@ const HubeCredLanding = () => {
           </div>
           <div className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
-              <img
-                src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-                alt="Financial Success"
+              <img 
+                src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" 
+                alt="Financial Success" 
                 className="w-full h-full object-cover"
               />
             </div>
@@ -272,25 +268,25 @@ const HubeCredLanding = () => {
               <h2 className="text-3xl font-bold mb-8">Simule seu Capital</h2>
               <div className="space-y-10">
                 <div className="space-y-4">
-                  <div className="flex justify-between items-center mb-2 gap-4">
-                    <label className="font-medium opacity-90">Valor do Crédito</label>
-                    <span className="font-bold text-2xl text-emerald-400">R$ {loanAmount.toLocaleString('pt-BR')}</span>
-                  </div>
-                  <input
-                    type="range" min="1000" max="100000" step="500"
-                    value={loanAmount}
-                    onChange={(e) => setLoanAmount(parseInt(e.target.value, 10))}
-                    className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-400"
-                  />
+                    <div className="flex justify-between items-center mb-2 gap-4">
+                      <label className="font-medium opacity-90">Valor do Crédito</label>
+                      <span className="font-bold text-2xl text-emerald-400">R$ {loanAmount.toLocaleString('pt-BR')}</span>
+                    </div>
+                    <input 
+                      type="range" min="1000" max="100000" step="500" 
+                      value={loanAmount} 
+                      onChange={(e) => setLoanAmount(parseInt(e.target.value, 10))}
+                      className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+                    />
                 </div>
                 <div className="space-y-4">
                   <div className="flex justify-between mb-2">
                     <label className="font-medium opacity-90">Prazo de Pagamento</label>
                     <span className="font-bold text-2xl text-emerald-400">{installments}x</span>
                   </div>
-                  <input
-                    type="range" min="6" max="60" step="6"
-                    value={installments}
+                  <input 
+                    type="range" min="6" max="60" step="6" 
+                    value={installments} 
                     onChange={(e) => setInstallments(parseInt(e.target.value, 10))}
                     className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-400"
                   />
@@ -317,7 +313,7 @@ const HubeCredLanding = () => {
                     <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
                       <div className="space-y-2">
                         <label className="text-sm font-semibold text-slate-700">Seu Perfil</label>
-                        <select
+                        <select 
                           value={formData.perfil}
                           onChange={(e) => handleInputChange('perfil', e.target.value)}
                           className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
@@ -355,7 +351,7 @@ const HubeCredLanding = () => {
                       </div>
                       <div className="flex gap-4">
                         <button type="button" onClick={prevStep} className="flex-1 bg-slate-100 text-slate-600 py-4 rounded-2xl font-bold hover:bg-slate-200 transition-all">Voltar</button>
-                        <button type="button" onClick={nextStep} className="flex-1 bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-slate-800 transition-all flex items-center justify-center gap-2">
+                        <button type="button" onClick={nextStep} className="flex-[2] bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-slate-800 transition-all flex items-center justify-center gap-2">
                           Quase lá <ChevronRight size={20} />
                         </button>
                       </div>
@@ -375,7 +371,7 @@ const HubeCredLanding = () => {
                       </div>
                       <div className="flex gap-4">
                         <button type="button" onClick={prevStep} className="flex-1 bg-slate-100 text-slate-600 py-4 rounded-2xl font-bold hover:bg-slate-200 transition-all">Voltar</button>
-                        <button type="submit" className="flex-1 bg-emerald-500 text-white py-4 rounded-2xl font-bold hover:bg-emerald-600 transition-all flex items-center justify-center gap-2">
+                        <button type="submit" className="flex-[2] bg-emerald-500 text-white py-4 rounded-2xl font-bold hover:bg-emerald-600 transition-all flex items-center justify-center gap-2">
                           Finalizar Pedido <CheckCircle2 size={20} />
                         </button>
                       </div>
@@ -389,7 +385,7 @@ const HubeCredLanding = () => {
                   </div>
                   <h3 className="text-3xl font-bold text-slate-900">Solicitação Enviada!</h3>
                   <p className="text-slate-600 max-w-xs">
-                    Seu perfil está sendo analisado por nossos especialistas.
+                    Seu perfil está sendo analisado por nossos especialistas. 
                     <br /><br />
                     <strong className="text-slate-900">Entraremos em contato via WhatsApp em breve.</strong>
                   </p>
@@ -435,7 +431,12 @@ const HubeCredLanding = () => {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-4 gap-12 mb-16">
             <div className="col-span-2 space-y-6">
-              <Logo className="h-12" />
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-white">H</div>
+                <span className="text-2xl font-bold tracking-tight">
+                  hube <span className="text-emerald-500">cred</span>
+                </span>
+              </div>
               <p className="text-slate-400 max-w-sm leading-relaxed">
                 Correspondente bancário especializado em soluções de capital para quem busca agilidade e taxas justas.
               </p>
@@ -462,23 +463,24 @@ const HubeCredLanding = () => {
             </div>
             <div className="space-y-6">
               <h4 className="text-lg font-bold">Contato</h4>
-              <div className="flex flex-col gap-3 text-slate-400"><p className="flex items-center gap-2"><Smartphone size={16} /> (61) 94757-3740</p>
-<p className="flex items-center gap-2"><MessageCircle size={16} /> contato@hubecred.com.br</p>
-<div className="text-xs opacity-60 leading-relaxed pt-2 border-t border-slate-800">
-<p className="font-bold text-slate-300 mb-1">Hube Cred Soluções Financeiras</p>
-<p></p>
-<p></p>
-</div>
-</div>
-</div>
-</div>
-<div className="pt-8 border-t border-slate-900 text-center text-slate-500 text-sm">
-<p>© {new Date().getFullYear()} Hube Cred. Todos os direitos reservados.</p>
-</div>
-</div>
-</footer>
-</div>
-);
+              <div className="flex flex-col gap-3 text-slate-400">
+                <p className="flex items-center gap-2"><Smartphone size={16} /> (61) 34757-3740</p>
+                <p className="flex items-center gap-2"><MessageCircle size={16} /> contato@hubecred.com.br</p>
+                <div className="text-xs opacity-60 leading-relaxed pt-2 border-t border-slate-800">
+                  <p className="font-bold text-slate-300 mb-1">Hube Cred Soluções Financeiras</p>
+                  <p>CNPJ: 24.261.708/0001-64</p>
+                  <p>Brasília, DF</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="pt-8 border-t border-slate-900 text-center text-slate-500 text-sm">
+            <p>© {new Date().getFullYear()} Hube Cred. Todos os direitos reservados.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
 };
 
 export default HubeCredLanding;
