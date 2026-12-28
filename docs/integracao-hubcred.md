@@ -69,3 +69,11 @@ Docs oficiais:
 - Após o prazo, separar registros sujeitos a obrigação legal, regulatória ou guarda contratual. Contratos formalizados e trilha probatória não são apagados automaticamente no décimo quinto dia. Definir guarda de contratos e exceções com revisão jurídica.
 - O bloqueio de consulta NÃO é exclusão física. Antes do lançamento, implementar limpeza de dados elegíveis, verificação de retenção legal, procedimento para pedidos dos titulares, expurgo de backups conforme política e auditoria de execução. Não agendar expurgo real enquanto as exceções e o arquivo contratual não estiverem concluídos.
 - Área administrativa planejada para o e-mail indicado pelo responsável, com autenticação multifator, autorização verificada no servidor e acesso mínimo. Não conceder aprovação automática. Página de contrato deverá receber dados/condições aprovadas pelo servidor, nunca por parâmetros de URL ou campos livres manipuláveis.
+
+## 6. Modalidade ESC (prévia, não publicada)
+
+- Conforme orientação do responsável, operar na modalidade Empresa Simples de Crédito. Perfis declarados limitados a MEI, microempresa e empresa de pequeno porte. CNPJ numérico e alfanumérico validado; o CNPJ e a confirmação de e-mail identificam a solicitação. Nenhuma validação formal de cadastro, porte ou titularidade é inferida a partir do dígito verificador. A equipe deve conferir documentos, porte e localização.
+- Área inicial conservadora: Distrito Federal, conforme a localização indicada na página atual, ainda pendente de confirmação da sede registrada. Municípios limítrofes só poderão ser acrescentados após confirmação.
+- Não oferecer crédito pessoal em nome da ESC, nem caracterizar a ESC como banco ou correspondente. Confirmar nome empresarial registrado, CNPJ e sede antes da publicação.
+- A contratação legada pública permanece bloqueada na prévia até autenticação e validação de aprovação no servidor. O layout original está disponível no histórico do Git. Confirmar condições reais, capital disponível, registro da operação, forma de assinatura e demais requisitos antes de formalizar contratos. Não cobrar tarifa ou seguro obrigatório por meio de um formulário genérico.
+- Fonte: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp167.htm e https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2024/outubro/cnpj-tera-letras-e-numeros-a-partir-de-julho-de-2026

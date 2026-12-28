@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { normalizeCnpj, validCnpj } from './esc-rules.js';
 import { Lock, Mail, CheckCircle2, X } from 'lucide-react';
 
 const field = "w-full min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500";
@@ -152,14 +153,14 @@ export function CreditStatus() {
       <div className="text-white space-y-4 lg:pt-12">
         <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center"><Lock className="text-[#00E58A]"/></div>
         <h2 className="text-3xl sm:text-4xl font-bold">Acompanhe seu crédito</h2>
-        <p className="text-slate-200">Consulte o resultado da sua solicitação em até 15 dias após o cadastro, usando o documento e o mesmo e-mail confirmado.</p>
+        <p className="text-slate-200">Consulte o resultado da sua solicitação em até 15 dias após o cadastro, usando o CNPJ da empresa e o mesmo e-mail confirmado.</p>
       </div>
       <div className="min-w-0 rounded-3xl bg-white p-5 sm:p-8 space-y-5">
         {result===null ? <>
           <h3 className="text-xl font-bold">Consultar solicitação</h3>
-          {!lockedCpf ? <form className="space-y-4" onSubmit={e=>{e.preventDefault();setLockedCpf(cpf.replace(/\D/g,''));}}>
-            <label className="block space-y-2"><span className="text-sm font-semibold">CPF ou CNPJ</span>
-              <input className={field} type="text" inputMode="numeric" required maxLength={14} pattern="([0-9]{11}|[0-9]{14})" value={cpf} onChange={e=>setCpf(e.target.value.replace(/\D/g,''))} placeholder="Somente números"/>
+          {!lockedCpf ? <form className="space-y-4" onSubmit={e=>{e.preventDefault();const doc = normalizeCnpj(cpf); if (!validCnpj(doc)) { e.currentTarget.querySelector('input').setCustomValidity('Informe um CNPJ válido.'); e.currentTarget.reportValidity(); return; } setLockedCpf(doc);}}>
+            <label className="block space-y-2"><span className="text-sm font-semibold">CNPJ da empresa</span>
+              <input className={field} type="text" required maxLength={18} value={cpf} onChange={e=>{e.target.setCustomValidity("");setCpf(e.target.value.toUpperCase());}} placeholder="CNPJ numérico ou alfanumérico"/>
             </label>
             <button type="submit" className={button}>Continuar</button>
           </form> : <>

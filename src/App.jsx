@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { CreditRegistrationModal, CreditStatus, creditRequest } from './CreditAccess.jsx';
+import { ESC_PROFILES, ESC_AREAS } from './esc-rules.js';
 import { 
   Calculator, ShieldCheck, Zap, Clock, CheckCircle2, ArrowRight, 
   Menu, X, ChevronRight, Lock, Smartphone, MessageCircle, 
@@ -235,8 +236,9 @@ const HubeCredLanding = () => {
   const [creditProtocol, setCreditProtocol] = useState('');
 
   const [formData, setFormData] = useState({
-    perfil: 'Pessoa Física',
-    objetivo: 'Quitar Dívidas',
+    perfil: 'MEI',
+    municipio: '',
+    objetivo: 'Capital de giro',
     renda: '',
     nome: '',
     cpf: '',
@@ -301,8 +303,8 @@ const HubeCredLanding = () => {
       content: (
         <div className="space-y-4">
           <p className="font-bold text-lg">Conectando você ao capital que impulsiona sonhos.</p>
-          <p>A Hubcred atua como correspondente bancário especializado em crédito inteligente. Nossa missão é simplificar o acesso ao dinheiro, eliminando a burocracia excessiva e oferecendo soluções financeiras para diferentes perfis.</p>
-          <p>Seja para salvar o fluxo de caixa de uma empresa ou para organizar a vida financeira pessoal, buscamos oferecer agilidade e transparência.</p>
+          <p>A Hubcred oferece soluções de crédito empresarial com recursos próprios para microempreendedores individuais, microempresas e empresas de pequeno porte, dentro de sua área de atuação.</p>
+          <p>A análise e a validação dos dados empresariais são realizadas por nossa equipe. A simulação não representa aprovação.</p>
         </div>
       )
     },
@@ -312,7 +314,9 @@ const HubeCredLanding = () => {
       content: (
         <div className="space-y-4 text-sm">
           <p className="font-bold text-lg">Proteção dos seus dados.</p>
-          <p>As informações fornecidas no formulário são utilizadas para o atendimento e encaminhamento da solicitação de crédito.</p>
+          <p>Coletamos o CNPJ, nome do representante, e-mail, celular, faturamento declarado, porte, localização, valor e prazo solicitados para registrar, analisar e acompanhar o pedido. O e-mail é confirmado por código e os dados identificadores do formulário são armazenados com criptografia.</p>
+          <p>As solicitações ficam disponíveis para consulta por 15 dias corridos. A eliminação e guarda de documentos ficam sujeitas às obrigações aplicáveis. Utilizamos Vercel para hospedagem, Supabase para dados e autenticação, Resend para comunicações de segurança e Cloudflare para proteção contra abuso.</p>
+          <p>Para dúvidas sobre dados, acesso, correção e demais solicitações de privacidade: contato@hubecred.com.br.</p>
         </div>
       )
     },
@@ -322,7 +326,7 @@ const HubeCredLanding = () => {
       content: (
         <div className="space-y-4 text-sm">
           <p className="font-bold text-lg">Condições do Serviço.</p>
-          <p>As simulações são estimativas. A aprovação final depende da análise de crédito, das condições da instituição financeira e da validação de documentos.</p>
+          <p>As simulações são estimativas. A aprovação final depende da análise de crédito, da validação dos dados empresariais e das condições finais da operação.</p>
         </div>
       )
     },
@@ -332,12 +336,12 @@ const HubeCredLanding = () => {
       content: (
         <div className="space-y-6">
           <div className="space-y-2">
-            <p className="font-bold text-[#030D38]">Negativados podem solicitar?</p>
-            <p className="text-sm text-slate-600">Sim! A disponibilidade de crédito depende da análise do perfil.</p>
+            <p className="font-bold text-[#030D38]">Quem pode solicitar?</p>
+            <p className="text-sm text-slate-600">MEIs, microempresas e empresas de pequeno porte na área de atuação. O porte e o endereço serão verificados pela equipe antes de qualquer decisão.</p>
           </div>
           <div className="space-y-2">
             <p className="font-bold text-[#030D38]">Qual o prazo de liberação?</p>
-            <p className="text-sm text-slate-600">O prazo depende da aprovação, assinatura digital e condições da instituição financeira.</p>
+            <p className="text-sm text-slate-600">O prazo depende da análise, das condições finais e da formalização adequada da operação.</p>
           </div>
         </div>
       )
@@ -404,7 +408,7 @@ const HubeCredLanding = () => {
           <div className="space-y-8">
             <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-1.5 rounded-full text-sm font-semibold border border-emerald-200">
               <Zap size={16} />
-              <span>Correspondente Bancário Especializado</span>
+              <span>Crédito empresarial com capital próprio</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-tight text-white">
               O capital que <br />
@@ -412,7 +416,7 @@ const HubeCredLanding = () => {
               sem burocracia.
             </h1>
             <p className="text-lg text-slate-200 max-w-xl leading-relaxed">
-              Soluções de crédito sob medida para Negativados, MEI, Empresas LTDA e Pessoas Físicas.
+              Crédito para MEIs, microempresas e empresas de pequeno porte, sujeito à análise e à confirmação da área de atuação.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a href="#simulador" className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#00CFC0] to-[#00E58A] text-[#030D38] px-8 py-4 rounded-2xl text-lg font-bold hover:brightness-110 transition-all shadow-xl group">
@@ -435,7 +439,7 @@ const HubeCredLanding = () => {
                   <CheckCircle2 className="text-emerald-600" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-[#030D38]">Crédito para Negativados</p>
+                  <p className="text-sm font-bold text-[#030D38]">Crédito para pequenos negócios</p>
                   <p className="text-xs text-slate-500">Análise flexível e humana</p>
                 </div>
               </div>
@@ -450,12 +454,11 @@ const HubeCredLanding = () => {
             <h2 className="text-3xl lg:text-4xl font-bold text-[#030D38] mb-4">Para quem é a Hubcred?</h2>
             <p className="text-slate-600">Conheça as soluções de crédito para o seu perfil.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: <UserCheck className="text-emerald-500" />, title: "Negativados", desc: "Crédito recuperador para quem precisa de um novo começo.", color: "bg-emerald-50" },
               { icon: <Briefcase className="text-emerald-500" />, title: "MEI", desc: "Capital de giro rápido para impulsionar seu pequeno negócio.", color: "bg-cyan-50" },
-              { icon: <Building2 className="text-emerald-500" />, title: "Empresas LTDA", desc: "Linhas de expansão e fluxo de caixa para médias empresas.", color: "bg-slate-50" },
-              { icon: <Wallet className="text-emerald-500" />, title: "Pessoa Física", desc: "Empréstimos pessoais para suas necessidades.", color: "bg-teal-50" },
+              { icon: <Building2 className="text-emerald-500" />, title: "Microempresas", desc: "Capital de giro e apoio ao fluxo de caixa de pequenos negócios.", color: "bg-slate-50" },
+              { icon: <Wallet className="text-emerald-500" />, title: "Empresas de pequeno porte", desc: "Crédito empresarial para as necessidades do seu negócio.", color: "bg-teal-50" },
             ].map((item, idx) => (
               <div key={idx} className={`${item.color} p-8 rounded-3xl border border-transparent hover:border-emerald-300 hover:shadow-lg transition-all group cursor-pointer`}>
                 <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm mb-6 group-hover:scale-110 transition-transform">
@@ -526,15 +529,20 @@ const HubeCredLanding = () => {
                           onChange={(e) => handleInputChange('perfil', e.target.value)}
                           className="w-full min-w-0 max-w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
                         >
-                          <option>Pessoa Física</option>
-                          <option>Negativado</option>
-                          <option>MEI</option>
-                          <option>Empresa LTDA</option>
+                          {ESC_PROFILES.map(perfil => <option key={perfil}>{perfil}</option>)}
                         </select>
                       </div>
                       <div className="space-y-2">
-                        <label className="text-sm font-semibold text-slate-700">Renda Mensal</label>
+                        <label className="text-sm font-semibold text-slate-700">Faturamento mensal da empresa</label>
                         <input required type="text" placeholder="R$ 0.000,00" value={formData.renda} onChange={(e) => handleInputChange('renda', e.target.value)} className="w-full min-w-0 max-w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none transition-all" />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-sm font-semibold text-slate-700" htmlFor="municipio">Localização da empresa</label>
+                        <select id="municipio" required value={formData.municipio} onChange={e=>handleInputChange("municipio",e.target.value)} className="w-full min-w-0 px-4 py-3 rounded-xl border border-slate-200 bg-white">
+                          <option value="">Selecione a localização</option>
+                          {ESC_AREAS.map(area=><option key={area}>{area}</option>)}
+                        </select>
+                        <p className="text-xs text-slate-500">Área inicial de atendimento: Distrito Federal; a equipe confirma a localização cadastrada.</p>
                       </div>
                       <button type="button" onClick={nextStep} className="w-full bg-[#071846] text-white py-4 rounded-2xl font-bold text-lg hover:bg-[#123065] transition-all flex items-center justify-center gap-2">
                         Próximo Passo <ChevronRight size={20} />
@@ -545,12 +553,12 @@ const HubeCredLanding = () => {
                     <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <label className="text-sm font-semibold text-slate-700">Nome Completo</label>
+                          <label className="text-sm font-semibold text-slate-700">Nome do representante</label>
                           <input required type="text" placeholder="Ex: João Silva" value={formData.nome} onChange={(e) => handleInputChange('nome', e.target.value)} className="w-full min-w-0 max-w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none transition-all" />
                         </div>
                         <div className="space-y-2">
-                          <label className="text-sm font-semibold text-slate-700">CPF/CNPJ</label>
-                          <input required type="text" placeholder="000.000.000-00" value={formData.cpf} onChange={(e) => handleInputChange('cpf', e.target.value)} className="w-full min-w-0 max-w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none transition-all" />
+                          <label className="text-sm font-semibold text-slate-700">CNPJ da empresa</label>
+                          <input required type="text" placeholder="00.000.000/0000-00" maxLength={18} value={formData.cpf} onChange={(e) => handleInputChange('cpf', e.target.value)} className="w-full min-w-0 max-w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none transition-all" />
                         </div>
                       </div>
                       <div className="space-y-2">
@@ -574,7 +582,7 @@ const HubeCredLanding = () => {
                       <div className="flex items-start gap-3 py-4">
                         <input type="checkbox" required className="mt-1 w-4 h-4 accent-emerald-500" />
                         <p className="text-xs text-slate-500 leading-relaxed">
-                          Autorizo a análise de crédito e o contato via WhatsApp para atendimento da minha solicitação.
+                          Autorizo o tratamento dos dados para análise da solicitação de crédito empresarial e contato de atendimento. <button type="button" className="underline text-emerald-700" onClick={()=>setActivePage('privacidade')}>Aviso de privacidade</button>.
                         </p>
                       </div>
                       <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
@@ -620,8 +628,8 @@ const HubeCredLanding = () => {
             <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-slate-100 -translate-y-1/2 z-0"></div>
             {[
               { step: "01", title: "Simulação", desc: "Escolha o valor e o prazo ideal para sua realidade.", icon: <Calculator /> },
-              { step: "02", title: "Análise", desc: "Nossa equipe avalia seu perfil (mesmo negativado).", icon: <Smartphone /> },
-              { step: "03", title: "Liberação", desc: "Após aprovação, assinatura digital e liberação do crédito.", icon: <CreditCard /> },
+              { step: "02", title: "Análise", desc: "Nossa equipe confirma os dados empresariais e realiza a análise manual.", icon: <Smartphone /> },
+              { step: "03", title: "Liberação", desc: "Formalização da operação após análise e confirmação das condições.", icon: <CreditCard /> },
             ].map((item, idx) => (
               <div key={idx} className="relative z-10 flex flex-col items-center text-center space-y-4 group">
                 <div className="w-20 h-20 bg-white border-4 border-slate-100 text-[#030D38] rounded-full flex items-center justify-center shadow-lg group-hover:border-emerald-400 group-hover:text-emerald-600 transition-all duration-300">
@@ -644,7 +652,7 @@ const HubeCredLanding = () => {
             <div className="md:col-span-2 space-y-6">
               <Brand dark />
               <p className="text-slate-400 max-w-sm leading-relaxed">
-                Correspondente bancário especializado em soluções de capital para quem busca agilidade e taxas justas.
+                Soluções de crédito empresarial com recursos próprios, mediante análise.
               </p>
               <div className="flex gap-4">
                 <a href="https://wa.me/5561947573740" className="p-3 bg-[#071846] rounded-xl hover:bg-[#123065] transition-colors border border-slate-800">

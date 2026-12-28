@@ -1,5 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { buildCreditApplication } from './credit-application.js';
+import { normalizeCnpj, validCnpj } from '../src/esc-rules.js';
 
 const RETENTION_MS = 15 * 24 * 60 * 60 * 1000;
 
@@ -9,8 +10,6 @@ const reply = (body, status = 200) => Response.json(body, { status, headers: {
 const error = (message, status) => reply({ erro: message }, status);
 const normalizeEmail = v => typeof v === 'string' ? v.trim().toLowerCase() : '';
 const emailValid = v => v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-const documentDigits = v => typeof v === 'string' && /^[\d.\-\/\s]+$/.test(v) ? v.replace(/\D/g, '') : '';
-const validDoc = v => /^(\d{11}|\d{14})$/.test(v);
 const uuid = v => typeof v === 'string' && /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(v);
 
 export function makeCreditHandler(env = process.env, fetcher = fetch) {
@@ -93,8 +92,8 @@ export function makeCreditHandler(env = process.env, fetcher = fetch) {
         return reply({ protocolo: record.id, status: 'em_analise' }, 201);
       }
 
-      const document = documentDigits(body.cpf);
-      if (!validDoc(document)) return error('Informe um CPF ou CNPJ válido.', 400);
+      const document = normalizeCnpj(body.cpf);
+      if (!validCnpj(document)) return error('Informe um CNPJ válido.', 400);
       const hmac = createHmac('sha256', Buffer.from(env.HUBCRED_LOOKUP_KEY, 'hex'))
         .update('documento:' + document).digest('hex');
       // Requests expire 15 days after creation; the signed-contract archive is separate.
@@ -102,7 +101,7 @@ export function makeCreditHandler(env = process.env, fetcher = fetch) {
       const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
       const params = new URLSearchParams({
         select: 'id,status,criado_em,valor_centavos,prazo_meses',
-        usuario_id: 'eq.' + user.id, documento_hmac: 'eq.' + hmac,
+        usuario_id: 'eq.' + user.id, tipo_documento: 'eq.cnpj', documento_hmac: 'eq.' + hmac,
         criado_em: 'gte.' + cutoff, versao_aviso_privacidade: 'eq.' + env.HUBCRED_PRIVACY_VERSION,
         order: 'criado_em.desc', limit: '10',
       });

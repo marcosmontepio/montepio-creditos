@@ -1,6 +1,7 @@
 import { createCipheriv, createHmac, randomBytes, randomUUID } from 'node:crypto';
 
-const profiles = new Set(['Pessoa Física', 'Negativado', 'MEI', 'Empresa LTDA']);
+import { ESC_PROFILES, ESC_AREAS, normalizeCnpj, validCnpj } from '../src/esc-rules.js';
+const profiles = new Set(ESC_PROFILES);
 const digits = value => String(value ?? '').replace(/\D/g, '');
 const text = (value, max) => {
   if (typeof value !== 'string') throw new Error('Dados inválidos.');
@@ -16,27 +17,6 @@ function key(hex) {
   return Buffer.from(hex, 'hex');
 }
 
-function validDocument(value) {
-  if (!/^(\d{11}|\d{14})$/.test(value) || /^(\d)\1+$/.test(value)) return false;
-  const nums = [...value].map(Number);
-  if (nums.length === 11) {
-    const check = (n) => {
-      let sum = 0;
-      for (let i = 0; i < n; i++) sum += nums[i] * (n + 1 - i);
-      const r = (sum * 10) % 11;
-      return (r === 10 ? 0 : r) === nums[n];
-    };
-    return check(9) && check(10);
-  }
-  const check = (weights, n) => {
-    const sum = weights.reduce((s, w, i) => s + w * nums[i], 0);
-    const r = sum % 11;
-    return (r < 2 ? 0 : 11 - r) === nums[n];
-  };
-  return check([5,4,3,2,9,8,7,6,5,4,3,2], 12)
-    && check([6,5,4,3,2,9,8,7,6,5,4,3,2], 13);
-}
-
 function brazilPhone(value) {
   const phone = digits(value);
   const normalized = phone.length === 11 ? '55' + phone : phone;
@@ -50,8 +30,10 @@ export function buildCreditApplication(input, verifiedUser, config) {
   const encryption = key(config.encryptionKey);
   const lookup = key(config.lookupKey);
   if (encryption.equals(lookup)) throw new Error('Use chaves de segurança independentes.');
-  const document = digits(input.cpf);
-  if (!validDocument(document)) throw new Error('CPF/CNPJ inválido.');
+  const document = normalizeCnpj(input.cpf);
+  if (!validCnpj(document)) throw new Error('CNPJ inválido.');
+  const municipio = text(input.municipio, 100);
+  if (!ESC_AREAS.includes(municipio)) throw new Error('Localização fora da área de atendimento.');
   const phone = brazilPhone(input.telefone);
   const email = text(input.email, 254).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('E-mail inválido.');
@@ -77,6 +59,7 @@ export function buildCreditApplication(input, verifiedUser, config) {
     celular: phone,
     email,
     renda: text(input.renda, 40),
+    municipio,
   };
   const iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', encryption, iv);
@@ -88,7 +71,7 @@ export function buildCreditApplication(input, verifiedUser, config) {
   return {
     id,
     usuario_id: userId,
-    tipo_documento: document.length === 11 ? 'cpf' : 'cnpj',
+    tipo_documento: 'cnpj',
     documento_hmac: fingerprint('documento', document),
     celular_hmac: fingerprint('celular', phone),
     dados_cliente_criptografados: encrypted,
