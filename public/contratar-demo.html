@@ -15,10 +15,14 @@ const sample=[
 {id:"DEMO-003",name:"Empresa Exemplo C",profile:"Empresa de pequeno porte",amount:12000,term:12,status:"approved"},
 {id:"DEMO-004",name:"Empresa Exemplo D",profile:"MEI",amount:2000,term:6,status:"rejected"},
 {id:"DEMO-005",name:"Empresa Exemplo E",profile:"Microempresa",amount:5000,term:9,status:"pending"}];
-const demoStatusKey="hubcred_demo_statuses",demoSelectedKey="hubcred_demo_selected",demoGrantKey="hubcred_demo_contract_protocol";
-function loadDemoRecords(){let overrides={};try{overrides=JSON.parse(sessionStorage.getItem(demoStatusKey)||"{}")||{};}catch{}return sample.map(row=>({...row,status:["pending","approved","rejected"].includes(overrides[row.id])?overrides[row.id]:row.status}));}
+const demoStatusKey="hubcred_demo_statuses",demoSelectedKey="hubcred_demo_selected",demoGrantKey="hubcred_demo_contract_protocol",demoRequestsKey="hubcred_demo_requests";
+const demoProfiles=["MEI","Microempresa","Empresa de pequeno porte"],demoTerms=[3,6,9,12],demoMax=20;
+function isDemoAmount(amount){return Number.isInteger(amount)&&amount>=1000&&amount<=20000&&amount%500===0;}
+function loadExtraDemo(){let raw=[];try{raw=JSON.parse(sessionStorage.getItem(demoRequestsKey)||"[]");}catch{}if(!Array.isArray(raw))return[];const seen=new Set();return raw.filter(row=>row&&typeof row.id==="string"&&/^DEMO-0(?:0[6-9]|1[0-9]|20)$/.test(row.id)&&demoProfiles.includes(row.profile)&&demoTerms.includes(row.term)&&isDemoAmount(row.amount)&&!seen.has(row.id)&&seen.add(row.id)).slice(0,demoMax-sample.length).map(row=>({id:row.id,name:"Empresa Exemplo "+row.id.slice(-3),profile:row.profile,amount:row.amount,term:row.term,status:"pending"}));}
+function loadDemoRecords(){let overrides={};try{overrides=JSON.parse(sessionStorage.getItem(demoStatusKey)||"{}")||{};}catch{}return [...sample,...loadExtraDemo()].map(row=>({...row,status:["pending","approved","rejected"].includes(overrides[row.id])?overrides[row.id]:row.status}));}
 function saveDemoRecords(records){try{sessionStorage.setItem(demoStatusKey,JSON.stringify(Object.fromEntries(records.map(row=>[row.id,row.status]))));return true;}catch{return false;}}
-function clearDemo(){try{for(const key of [demoStatusKey,demoSelectedKey,demoGrantKey])sessionStorage.removeItem(key);}catch{}}
+function clearDemo(){try{for(const key of [demoStatusKey,demoSelectedKey,demoGrantKey,demoRequestsKey])sessionStorage.removeItem(key);}catch{}}
+function createDemoRecord(amount,term,profile){if(!isDemoAmount(amount)||!demoTerms.includes(term)||!demoProfiles.includes(profile))return null;const extra=loadExtraDemo();const all=[...sample,...extra];if(all.length>=demoMax)return null;let n=6;while(all.some(row=>row.id==="DEMO-"+String(n).padStart(3,"0")))n++;const id="DEMO-"+String(n).padStart(3,"0");const row={id,profile,amount,term};try{sessionStorage.setItem(demoRequestsKey,JSON.stringify([...extra.map(({id,profile,amount,term})=>({id,profile,amount,term})),row]));sessionStorage.setItem(demoSelectedKey,id);sessionStorage.removeItem(demoGrantKey);return row;}catch{return null;}}
 
 const byId=id=>document.getElementById(id);
 let protocol=null;try{protocol=sessionStorage.getItem("hubcred_demo_contract_protocol");}catch{}
@@ -29,4 +33,5 @@ if(!row){byId("blocked").hidden=false;}else{
  byId("ack").addEventListener("change",()=>{byId("finish").disabled=!byId("ack").checked;});
  byId("finish").addEventListener("click",()=>{if(!byId("ack").checked)return;byId("done").hidden=false;byId("finish").disabled=true;byId("ack").disabled=true;byId("done").scrollIntoView({block:"nearest",behavior:"smooth"});});
 }
+window.addEventListener("pageshow",event=>{if(event.persisted)location.reload();});
 </script></body></html>
