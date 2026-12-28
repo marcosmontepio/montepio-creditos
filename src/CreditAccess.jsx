@@ -152,7 +152,7 @@ export function CreditStatus() {
       <div className="text-white space-y-4 lg:pt-12">
         <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center"><Lock className="text-[#00E58A]"/></div>
         <h2 className="text-3xl sm:text-4xl font-bold">Acompanhe seu crédito</h2>
-        <p className="text-slate-200">Consulte o resultado da sua solicitação usando o documento e o mesmo e-mail que você confirmou no cadastro.</p>
+        <p className="text-slate-200">Consulte o resultado da sua solicitação em até 15 dias após o cadastro, usando o documento e o mesmo e-mail confirmado.</p>
       </div>
       <div className="min-w-0 rounded-3xl bg-white p-5 sm:p-8 space-y-5">
         {result===null ? <>
@@ -168,7 +168,7 @@ export function CreditStatus() {
           </>}
         </> : <div className="space-y-4">
           <h3 className="text-xl font-bold">Resultado da consulta</h3>
-          {result.length===0 ? <p className="text-slate-600">Nenhuma solicitação encontrada para este documento e e-mail verificado.</p> : result.map(item=><article key={item.protocolo} className="rounded-xl border border-slate-200 p-4 space-y-2">
+          {result.length===0 ? <p className="text-slate-600">Nenhuma solicitação ativa encontrada para este documento e e-mail verificado. Solicitações com mais de 15 dias não aparecem nesta consulta.</p> : result.map(item=><article key={item.protocolo} className="rounded-xl border border-slate-200 p-4 space-y-2">
             <p className="font-semibold text-[#030D38]">{brl(item.valor_centavos)} · {item.prazo_meses} meses</p>
             <p className={'font-bold '+(item.status==='aprovado'?'text-emerald-700':'text-slate-700')}>{labels[item.status]||'Em atualização'}</p>
             {item.status==='aprovado' && <p className="text-sm text-slate-600">Resultado registrado. A equipe orientará os próximos passos da contratação; o formulário digital ainda não está disponível.</p>}

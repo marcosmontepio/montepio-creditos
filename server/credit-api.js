@@ -1,6 +1,8 @@
 import { createHmac } from 'node:crypto';
 import { buildCreditApplication } from './credit-application.js';
 
+const RETENTION_MS = 15 * 24 * 60 * 60 * 1000;
+
 const reply = (body, status = 200) => Response.json(body, { status, headers: {
   'Cache-Control': 'no-store, private', 'X-Content-Type-Options': 'nosniff'
 }});
@@ -95,9 +97,13 @@ export function makeCreditHandler(env = process.env, fetcher = fetch) {
       if (!validDoc(document)) return error('Informe um CPF ou CNPJ válido.', 400);
       const hmac = createHmac('sha256', Buffer.from(env.HUBCRED_LOOKUP_KEY, 'hex'))
         .update('documento:' + document).digest('hex');
+      // Requests expire 15 days after creation; the signed-contract archive is separate.
+      // Do not expose records from a different environment/privacy policy.
+      const cutoff = new Date(Date.now() - RETENTION_MS).toISOString();
       const params = new URLSearchParams({
         select: 'id,status,criado_em,valor_centavos,prazo_meses',
         usuario_id: 'eq.' + user.id, documento_hmac: 'eq.' + hmac,
+        criado_em: 'gte.' + cutoff, versao_aviso_privacidade: 'eq.' + env.HUBCRED_PRIVACY_VERSION,
         order: 'criado_em.desc', limit: '10',
       });
       const r = await invoke('/rest/v1/solicitacoes_credito?' + params, { headers: dbHeaders });

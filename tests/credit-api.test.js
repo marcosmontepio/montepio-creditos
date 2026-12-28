@@ -24,6 +24,9 @@ test('consulta filtra pelo usuário verificado e HMAC; não retorna dados privad
     const q = new URL(url).searchParams;
     assert.equal(q.get('usuario_id'),'eq.'+user.id);
     assert.match(q.get('documento_hmac'),/^eq\.[a-f0-9]{64}$/);
+    assert.equal(q.get('versao_aviso_privacidade'),'eq.teste-v1');
+    const expiry = Date.parse(q.get('criado_em').slice(4));
+    assert.ok(Math.abs(expiry - (Date.now() - 15*24*60*60*1000)) < 2000);
     assert.ok(!url.includes('52998224725'));
     queried=true;
     return Response.json([{id:'demo', status:'em_analise', criado_em:'2026-01-01',valor_centavos:500000,prazo_meses:24, dados_cliente_criptografados:'secreto'}]);

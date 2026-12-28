@@ -62,3 +62,10 @@ Docs oficiais:
 - https://supabase.com/docs/guides/auth/auth-smtp
 - https://supabase.com/docs/guides/auth/auth-captcha
 
+
+## 5. Política operacional de retenção aprovada pelo responsável
+
+- Solicitações: prazo de consulta de 15 dias corridos desde a criação, independentemente do estado. O servidor restringe consultas a esse período e à versão de privacidade do ambiente.
+- Após o prazo, separar registros sujeitos a obrigação legal, regulatória ou guarda contratual. Contratos formalizados e trilha probatória não são apagados automaticamente no décimo quinto dia. Definir guarda de contratos e exceções com revisão jurídica.
+- O bloqueio de consulta NÃO é exclusão física. Antes do lançamento, implementar limpeza de dados elegíveis, verificação de retenção legal, procedimento para pedidos dos titulares, expurgo de backups conforme política e auditoria de execução. Não agendar expurgo real enquanto as exceções e o arquivo contratual não estiverem concluídos.
+- Área administrativa planejada para o e-mail indicado pelo responsável, com autenticação multifator, autorização verificada no servidor e acesso mínimo. Não conceder aprovação automática. Página de contrato deverá receber dados/condições aprovadas pelo servidor, nunca por parâmetros de URL ou campos livres manipuláveis.
